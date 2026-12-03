@@ -99,10 +99,6 @@ return [
         'tier'                => $tiers[$priceIndex]['name']
       ]);
 
-      if (!empty($customer->email) && Str::lower($customer->email) !== Str::lower($user->email())) {
-        $user->changeEmail($customer->email);
-      }
-
       return true;
     } catch (Exception $e) {
       throw new Exception('Update kirby user failed!', previous: $e);

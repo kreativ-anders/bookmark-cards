@@ -34,10 +34,6 @@ return [
           $this->cancelStripeSubscriptionWebhook($event->data->object);
           break;
 
-        case 'customer.updated':
-          $this->updateStripeEmailWebhook($event->data->object);
-          break;
-
         case 'price.created':
         case 'price.updated':
           Memberkit::flushPrices();
@@ -97,26 +93,6 @@ return [
       ]));
     } catch (Exception $e) {
       throw new Exception('Could not reset kirby user!', previous: $e);
-    }
-  },
-
-  'updateStripeEmailWebhook' => function ($customer) {
-
-    $user = kirby()->users()->findBy('stripe_customer', $customer->id);
-
-    if (!$user) {
-      throw new Exception('Could not change kirby user email!');
-    }
-
-    // customer.updated is sent for every change, not only the email
-    if (empty($customer->email) || Str::lower($customer->email) === Str::lower($user->email())) {
-      return;
-    }
-
-    try {
-      kirby()->impersonate('kirby', fn () => $user->changeEmail($customer->email));
-    } catch (Exception $e) {
-      throw new Exception('Could not change kirby user email!', previous: $e);
     }
   }
 
