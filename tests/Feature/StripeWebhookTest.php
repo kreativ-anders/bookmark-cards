@@ -61,17 +61,10 @@ describe('signature verification', function () {
 
 describe('event dispatch', function () {
 
-    it('changes the email for a signed customer.updated event', function () {
+    it('keeps the login email when the Stripe email changes', function () {
         expect(site()->handleStripeWebhook($this->emailEvent, stripeSignature($this->emailEvent)))->toBe(200)
-            ->and(freshUser('mallory@example.com'))->not->toBeNull()
-            ->and(freshUser('jane@example.com'))->toBeNull();
-    });
-
-    it('ignores customer.updated events without email change', function () {
-        $event = stripeEvent('customer.updated', ['id' => $this->customer, 'object' => 'customer', 'email' => 'JANE@example.com']);
-
-        expect(site()->handleStripeWebhook($event, stripeSignature($event)))->toBe(200)
-            ->and($this->stripe->requestsTo('POST', "/v1/customers/{$this->customer}"))->toBeEmpty(); // no sync back to Stripe
+            ->and(freshUser('jane@example.com'))->not->toBeNull()
+            ->and(freshUser('mallory@example.com'))->toBeNull();
     });
 
     it('updates the subscription for a signed subscription event', function () {
