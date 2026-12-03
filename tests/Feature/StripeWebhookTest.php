@@ -47,12 +47,12 @@ describe('signature verification', function () {
             ->and(freshUser('jane@example.com'))->not->toBeNull();
     });
 
-    it('rejects all events when no webhook secret is configured', function () {
-        $this->kirby = $this->kirby->clone(['options' => ['kreativ-anders.memberkit.webhookSecret' => '']]);
+    it('rejects all events when no webhook secret is configured', function (string $secret) {
+        $this->kirby = $this->kirby->clone(['options' => ['kreativ-anders.memberkit.webhookSecret' => $secret]]);
 
-        expect(site()->handleStripeWebhook($this->emailEvent, ''))->toBe(500)
+        expect(site()->handleStripeWebhook($this->emailEvent, stripeSignature($this->emailEvent, $secret)))->toBe(500)
             ->and(freshUser('jane@example.com'))->not->toBeNull();
-    });
+    })->with(['empty' => '', 'placeholder' => 'whsec_xxx']);
 
     it('rejects invalid JSON', function () {
         expect(site()->handleStripeWebhook('not json', stripeSignature('not json')))->toBe(400);
