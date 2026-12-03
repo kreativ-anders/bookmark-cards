@@ -10,8 +10,8 @@ return [
 
     $secret = option('kreativ-anders.memberkit.webhookSecret');
 
-    // fail closed: forged events could change emails or tiers
-    if (empty($secret)) {
+    // fail closed: forged events could change emails or tiers; the placeholder default is public
+    if (empty($secret) || $secret === 'whsec_xxx') {
       error_log('memberkit: webhook rejected, no webhookSecret configured');
       return 500;
     }
