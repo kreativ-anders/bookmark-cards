@@ -116,6 +116,11 @@ To keep everything (securely) in sync it is important to set a webhook secret.
 'kreativ-anders.memberkit.webhookSecret' => 'whsec_xxx',
 ````
 
+While two endpoints run side by side (for example when you move the webhook to a newer Stripe API version), list both secrets. An event counts when its signature matches one of them:
+````php
+'kreativ-anders.memberkit.webhookSecret' => ['whsec_new', 'whsec_old'],
+````
+
 #### Set subscription tiers
 The subscription tier is a 2D-array and needs to be in an ordered sequence. This means the lowest tier is first (Free) and the highest tier in the end (Premium). The first index is always the entry/default tier after registration/cancelation. 
 

@@ -8,17 +8,29 @@ return [
    */
   'handleStripeWebhook' => function (string $payload, string $signature) {
 
-    $secret = option('kreativ-anders.memberkit.webhookSecret');
+    // a string, or a list of secrets while two endpoints run in parallel (e.g. API version upgrade)
+    $secrets = array_filter((array)option('kreativ-anders.memberkit.webhookSecret'), fn ($secret) => is_string($secret) && $secret !== '');
 
     // fail closed: forged events could change emails or tiers; the placeholder default is public
-    if (empty($secret) || $secret === 'whsec_xxx') {
+    if ($secrets === [] || in_array('whsec_xxx', $secrets, true)) {
       error_log('memberkit: webhook rejected, no webhookSecret configured');
       return 500;
     }
 
-    try {
-      $event = \Stripe\Webhook::constructEvent($payload, $signature, $secret);
-    } catch (\UnexpectedValueException | \Stripe\Exception\SignatureVerificationException $e) {
+    $event = null;
+
+    foreach ($secrets as $secret) {
+      try {
+        $event = \Stripe\Webhook::constructEvent($payload, $signature, $secret);
+        break;
+      } catch (\Stripe\Exception\SignatureVerificationException $e) {
+        continue;
+      } catch (\UnexpectedValueException $e) {
+        return 400;
+      }
+    }
+
+    if ($event === null) {
       return 400;
     }
 
