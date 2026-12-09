@@ -20,7 +20,7 @@ We note the date of your last visit. Free accounts may be deleted with all their
 
 ### Cancellation and withdrawal
 
-When you cancel or withdraw by email, we keep your mail with your name and email address and send you a confirmation. We need this to process your request and to prove it later (Art. 6(1)(b) and (c) GDPR). We keep it as long as the law requires us to keep business records.
+If you cancel or withdraw by email, we keep that email and reply to confirm it. We need it to process your request and to prove it later (Art. 6(1)(b) and (c) GDPR). We keep it as long as the law requires for business records.
 
 ### Payments through Stripe
 

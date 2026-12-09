@@ -830,6 +830,11 @@ a[role="button"].danger:hover {
   margin-bottom: .5rem;
 }
 
+/* footer links jump to #cancel-contract and #withdraw: keep the heading below the sticky nav */
+.account-page section[id] {
+  scroll-margin-top: 6rem;
+}
+
 .account-page label:has(input[type="checkbox"]) {
   margin-bottom: 1.5rem;
 }

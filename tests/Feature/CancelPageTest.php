@@ -17,7 +17,7 @@ it('explains login and shows the cancellation form to guests', function () {
     expect(cancelPage())->toContain('Log in')
         ->toContain('Cancel contracts here')
         ->toContain('>Cancel now</a>')
-        ->toContain('needs a mail program')
+        ->toContain('need an email app')
         ->toContain('Nothing was charged');
 });
 
@@ -35,7 +35,7 @@ it('links premium users to the Stripe portal', function () {
     site()->updateStripeSubscriptionWebhook(stripeSubscription($customer, 'price_premium', 'active', 'sub_1'));
     $this->kirby->impersonate('jane@example.com');
 
-    expect(cancelPage())->toContain('Cancel in your account')
+    expect(cancelPage())->toContain('In your account')
         ->toContain('checkout/portal');
 });
 

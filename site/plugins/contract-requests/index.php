@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Cancellation (§ 312k BGB, /cancel) and withdrawal (§ 356a BGB, /withdraw) without login.
+ * Cancellation (§ 312k BGB) and withdrawal (§ 356a BGB) without login, both on /cancel.
  *
  * "Cancel now" / "Confirm withdrawal" are mailto links: they open the customer's mail program with subject and
  * text filled in. Nothing is stored or sent by the server; the operator processes the mail in Stripe.
@@ -31,32 +31,32 @@ class ContractRequests
 
         if ($type === 'cancel') {
             return [
-                'subject' => 'Cancellation of my Bookmark.cards subscription',
+                'subject' => 'Cancel my Bookmark.cards subscription',
                 'body'    => implode("\n", [
                     'Hello,',
                     '',
                     'I cancel my Bookmark.cards subscription at the next possible date.',
                     '',
                     'Name: ',
-                    'Email of my account: ' . $email,
+                    'Account email: ' . $email,
                     '',
-                    'Please confirm the cancellation and the end date.',
+                    'Please confirm and tell me the end date.',
                 ]),
             ];
         }
 
         return [
-            'subject' => 'Withdrawal from my Bookmark.cards contract',
+            'subject' => 'Withdraw from my Bookmark.cards contract',
             'body'    => implode("\n", [
                 'Hello,',
                 '',
-                'I withdraw from my Bookmark.cards contract (Premium subscription).',
+                'I withdraw from my Bookmark.cards Premium contract.',
                 '',
                 'Name: ',
-                'Email of my account: ' . $email,
+                'Account email: ' . $email,
                 'Bought on: ',
                 '',
-                'Please confirm the withdrawal and refund my payment.',
+                'Please confirm and refund my payment.',
             ]),
         ];
     }
@@ -86,8 +86,4 @@ class ContractRequests
     }
 }
 
-Kirby::plugin('kreativ-anders/contract-requests', [
-    'snippets' => [
-        'contract-request' => __DIR__ . '/snippets/contract-request.php',
-    ],
-]);
+Kirby::plugin('kreativ-anders/contract-requests', []);
