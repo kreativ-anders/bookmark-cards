@@ -11,12 +11,12 @@ describe('Contract requests', () => {
     cy.get('#cancel-form form').within(() => {
       cy.get('input[name="contract_request"]').click();
     });
-    cy.get('#cancel-form [aria-invalid="true"]').should('have.length.at.least', 2);
+    cy.get('#cancel-form [aria-invalid="true"]').should('have.length', 2);
+    cy.get('#cancel-form details').should('not.have.attr', 'open');
 
     cy.get('#cancel-form form').within(() => {
       cy.get('input[name="name"]').type('Cypress Test');
       cy.get('input[name="email"]').type('cypress-cancel@example.com');
-      cy.get('select[name="contract"]').select(1);
       cy.get('input[name="contract_request"]').should('have.value', 'Cancel now').click();
     });
 
@@ -32,7 +32,6 @@ describe('Contract requests', () => {
     cy.get('#withdraw-form form').within(() => {
       cy.get('input[name="name"]').type('Cypress Test');
       cy.get('input[name="email"]').type('cypress-withdraw@example.com');
-      cy.get('select[name="contract"]').select(1);
       cy.get('input[name="contract_request"]').should('have.value', 'Confirm withdrawal').click();
     });
 

@@ -832,6 +832,16 @@ input[type="submit"].danger:hover {
   margin-bottom: 1.5rem;
 }
 
+/* Cancellation form: optional reason (site/plugins/contract-requests) */
+.contract-request details {
+  margin-bottom: 1.25rem;
+}
+
+.contract-request summary {
+  cursor: pointer;
+  margin-bottom: .75rem;
+}
+
 /* Error page (404) -------------------------------------------------------- */
 
 .error-page {

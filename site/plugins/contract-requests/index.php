@@ -28,37 +28,22 @@ class ContractRequests
         return option('kreativ-anders.contract-requests.root') ?? kirby()->root('site') . '/requests';
     }
 
-    /** Paid tiers, by name: what a customer can cancel or withdraw from */
-    public static function contracts(): array
-    {
-        $names = [];
-
-        foreach (option('kreativ-anders.memberkit.tiers', []) as $tier) {
-            if (!empty($tier['price'])) {
-                $names[] = (string)$tier['name'];
-            }
-        }
-
-        return $names;
-    }
-
-    /** Prefilled form values: the logged-in user's email and tier */
+    /** Prefilled form values: the logged-in user's email */
     public static function defaults(): array
     {
         $user = kirby()->user();
 
         return [
-            'name'     => '',
-            'email'    => $user ? (string)$user->email() : '',
-            'contract' => $user && in_array((string)$user->tier(), static::contracts(), true) ? (string)$user->tier() : '',
-            'kind'     => 'ordinary',
-            'reason'   => '',
-            'purchased' => '',
+            'name'   => '',
+            'email'  => $user ? (string)$user->email() : '',
+            'reason' => '',
         ];
     }
 
     /**
-     * Validates, stores and confirms a request.
+     * Validates, stores and confirms a request. Every account has at most one subscription, so the account email
+     * identifies the contract. A cancellation with a reason is extraordinary (for good cause), without one it ends
+     * at the end of the paid period.
      *
      * @return array{data: array, errors: array, request: array|null}
      */
@@ -70,14 +55,13 @@ class ContractRequests
 
         $field = fn (string $key, int $max = 200) => Str::substr(trim(is_string($input[$key] ?? null) ? $input[$key] : ''), 0, $max);
 
-        $data = array_merge(static::defaults(), [
-            'name'      => $field('name'),
-            'email'     => Str::lower($field('email')),
-            'contract'  => $field('contract'),
-            'kind'      => $field('kind') === 'extraordinary' ? 'extraordinary' : 'ordinary',
-            'reason'    => $field('reason', 2000),
-            'purchased' => $field('purchased', 10),
-        ]);
+        $data = [
+            'name'  => $field('name'),
+            'email' => Str::lower($field('email')),
+        ];
+        if ($type === 'cancel') {
+            $data['reason'] = $field('reason', 2000);
+        }
 
         $errors = [];
 
@@ -87,24 +71,9 @@ class ContractRequests
         if (V::email($data['email']) === false) {
             $errors['email'] = 'Please enter a valid email address';
         }
-        if (!in_array($data['contract'], static::contracts(), true)) {
-            $errors['contract'] = 'Please choose the contract';
-        }
-        if ($type === 'cancel' && $data['kind'] === 'extraordinary' && $data['reason'] === '') {
-            $errors['reason'] = 'Please give the reason for the extraordinary cancellation';
-        }
-        if ($data['purchased'] !== '' && (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $data['purchased'], $m) !== 1 || !checkdate((int)$m[2], (int)$m[3], (int)$m[1]))) {
-            $errors['purchased'] = 'Please enter a valid date';
-        }
 
         if ($errors !== []) {
-            return ['data' => $data, 'errors' => $errors, 'request' => null];
-        }
-
-        if ($type === 'cancel') {
-            unset($data['purchased']);
-        } else {
-            unset($data['kind'], $data['reason']);
+            return ['data' => $data + static::defaults(), 'errors' => $errors, 'request' => null];
         }
 
         $account = kirby()->users()->findBy('email', $data['email']);
@@ -183,14 +152,14 @@ class ContractRequests
                 '',
                 'Name: ' . $data['name'],
                 'Email: ' . $data['email'],
-                'Contract: Bookmark.cards ' . $data['contract'],
-                'Kind: ' . ($data['kind'] === 'extraordinary' ? 'extraordinary (for good cause)' : 'ordinary, at the next possible date'),
+                'Contract: your Bookmark.cards subscription',
+                'Kind: ' . ($data['reason'] !== '' ? 'extraordinary (for good cause)' : 'ordinary, at the end of the paid period'),
             ];
-            if ($data['kind'] === 'extraordinary') {
+            if ($data['reason'] !== '') {
                 $lines[] = 'Reason: ' . $data['reason'];
             }
             $lines[] = '';
-            $lines[] = $data['kind'] === 'extraordinary'
+            $lines[] = $data['reason'] !== ''
                 ? 'We check the reason and confirm the end of your contract by email.'
                 : 'Your subscription ends at the end of the period you already paid for. Nothing is charged after that. We confirm the exact end date by email.';
         } else {
@@ -199,12 +168,9 @@ class ContractRequests
                 '',
                 'Name: ' . $data['name'],
                 'Email: ' . $data['email'],
-                'Contract: Bookmark.cards ' . $data['contract'],
+                'Contract: your Bookmark.cards subscription',
+                '',
             ];
-            if ($data['purchased'] !== '') {
-                $lines[] = 'Bought on: ' . $data['purchased'];
-            }
-            $lines[] = '';
             $lines[] = 'We end your subscription and refund the payment within 14 days, to the payment method you used.';
         }
 

@@ -12,7 +12,7 @@ function storedRequests(): array
     return array_map(fn ($file) => Json::read($file), glob(ContractRequests::root() . '/*.json') ?: []);
 }
 
-const VALID_CANCEL = ['name' => 'Jane Doe', 'email' => 'Jane@Example.com', 'contract' => 'Premium', 'kind' => 'ordinary'];
+const VALID_CANCEL = ['name' => 'Jane Doe', 'email' => 'Jane@Example.com'];
 
 describe('cancellation', function () {
     it('stores the request and mails a confirmation of receipt and an operator copy', function () {
@@ -29,7 +29,7 @@ describe('cancellation', function () {
         expect(array_keys($customer->to()))->toBe(['jane@example.com'])
             ->and($customer->subject())->toBe('Bookmark.cards: we received your cancellation')
             ->and($customer->body()->text())->toContain('We received your cancellation on')
-            ->toContain('ordinary, at the next possible date')
+            ->toContain('ordinary, at the end of the paid period')
             ->toContain($result['request']['id'])
             ->and(array_keys($operator->to()))->toBe(['impressum@kreativ-anders.de'])
             ->and($operator->replyTo())->toBe('jane@example.com')
@@ -44,25 +44,20 @@ describe('cancellation', function () {
             ->and(Email::$emails[1]->body()->text())->toContain($user->id());
     });
 
-    it('needs a reason for an extraordinary cancellation', function () {
-        $result = ContractRequests::submit('cancel', ['kind' => 'extraordinary'] + VALID_CANCEL);
-
-        expect($result['request'])->toBeNull()
-            ->and($result['errors'])->toHaveKey('reason')
-            ->and(storedRequests())->toBe([])
-            ->and(Email::$emails)->toBe([]);
-
-        $result = ContractRequests::submit('cancel', ['kind' => 'extraordinary', 'reason' => 'Moving away'] + VALID_CANCEL);
+    it('is extraordinary when a reason is given', function () {
+        $result = ContractRequests::submit('cancel', ['reason' => 'Moving away'] + VALID_CANCEL);
 
         expect($result['errors'])->toBe([])
-            ->and(ContractRequests::text($result['request']))->toContain('Reason: Moving away');
+            ->and(ContractRequests::text($result['request']))->toContain('extraordinary (for good cause)')
+            ->toContain('Reason: Moving away');
     });
 
-    it('rejects missing name, invalid email and unknown contracts', function () {
-        $result = ContractRequests::submit('cancel', ['name' => ' ', 'email' => 'nope', 'contract' => 'Free']);
+    it('rejects a missing name and an invalid email', function () {
+        $result = ContractRequests::submit('cancel', ['name' => ' ', 'email' => 'nope']);
 
-        expect(array_keys($result['errors']))->toBe(['name', 'email', 'contract'])
-            ->and(storedRequests())->toBe([]);
+        expect(array_keys($result['errors']))->toBe(['name', 'email'])
+            ->and(storedRequests())->toBe([])
+            ->and(Email::$emails)->toBe([]);
     });
 
     it('keeps the request when the mail cannot be sent', function () {
@@ -78,18 +73,13 @@ describe('cancellation', function () {
 });
 
 describe('withdrawal', function () {
-    it('stores the request with the optional purchase date', function () {
-        $result = ContractRequests::submit('withdraw', ['purchased' => '2026-12-01'] + VALID_CANCEL);
+    it('stores the request and confirms the refund', function () {
+        $result = ContractRequests::submit('withdraw', ['reason' => 'ignored'] + VALID_CANCEL);
 
         expect($result['errors'])->toBe([])
-            ->and($result['request']['data'])->not->toHaveKey('kind')
+            ->and($result['request']['data'])->toBe(['name' => 'Jane Doe', 'email' => 'jane@example.com'])
             ->and(Email::$emails[0]->subject())->toBe('Bookmark.cards: we received your withdrawal')
-            ->and(Email::$emails[0]->body()->text())->toContain('Bought on: 2026-12-01')
-            ->toContain('refund');
-    });
-
-    it('rejects an invalid purchase date', function () {
-        expect(ContractRequests::submit('withdraw', ['purchased' => 'yesterday'] + VALID_CANCEL)['errors'])->toHaveKey('purchased');
+            ->and(Email::$emails[0]->body()->text())->toContain('refund');
     });
 
     it('shows the form with "Confirm withdrawal" to guests', function () {
