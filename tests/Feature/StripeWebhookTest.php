@@ -47,12 +47,12 @@ describe('signature verification', function () {
             ->and(freshUser('jane@example.com'))->not->toBeNull();
     });
 
-    it('rejects all events when no webhook secret is configured', function () {
-        $this->kirby = $this->kirby->clone(['options' => ['kreativ-anders.memberkit.webhookSecret' => '']]);
+    it('rejects all events when no webhook secret is configured', function (string $secret) {
+        $this->kirby = $this->kirby->clone(['options' => ['kreativ-anders.memberkit.webhookSecret' => $secret]]);
 
-        expect(site()->handleStripeWebhook($this->emailEvent, ''))->toBe(500)
+        expect(site()->handleStripeWebhook($this->emailEvent, stripeSignature($this->emailEvent, $secret)))->toBe(500)
             ->and(freshUser('jane@example.com'))->not->toBeNull();
-    });
+    })->with(['empty' => '', 'placeholder' => 'whsec_xxx']);
 
     it('rejects invalid JSON', function () {
         expect(site()->handleStripeWebhook('not json', stripeSignature('not json')))->toBe(400);
@@ -61,17 +61,10 @@ describe('signature verification', function () {
 
 describe('event dispatch', function () {
 
-    it('changes the email for a signed customer.updated event', function () {
+    it('keeps the login email when the Stripe email changes', function () {
         expect(site()->handleStripeWebhook($this->emailEvent, stripeSignature($this->emailEvent)))->toBe(200)
-            ->and(freshUser('mallory@example.com'))->not->toBeNull()
-            ->and(freshUser('jane@example.com'))->toBeNull();
-    });
-
-    it('ignores customer.updated events without email change', function () {
-        $event = stripeEvent('customer.updated', ['id' => $this->customer, 'object' => 'customer', 'email' => 'JANE@example.com']);
-
-        expect(site()->handleStripeWebhook($event, stripeSignature($event)))->toBe(200)
-            ->and($this->stripe->requestsTo('POST', "/v1/customers/{$this->customer}"))->toBeEmpty(); // no sync back to Stripe
+            ->and(freshUser('jane@example.com'))->not->toBeNull()
+            ->and(freshUser('mallory@example.com'))->toBeNull();
     });
 
     it('updates the subscription for a signed subscription event', function () {

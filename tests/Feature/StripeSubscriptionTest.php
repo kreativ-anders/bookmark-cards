@@ -125,21 +125,9 @@ describe('webhook: customer.subscription.deleted', function () {
     });
 });
 
-describe('webhook: customer.updated', function () {
-
-    it('changes the Kirby email of the matching Stripe customer', function () {
-        $customer = Stripe\Customer::constructFrom(['id' => $this->customer, 'object' => 'customer', 'email' => 'jane.new@example.com']);
-
-        site()->updateStripeEmailWebhook($customer);
-
-        expect(freshUser('jane.new@example.com'))->not->toBeNull()
-            ->and(freshUser('jane@example.com'))->toBeNull();
-    });
-});
-
 describe('mergeStripeCustomer (checkout success)', function () {
 
-    it('syncs tier, subscription and email from Stripe', function () {
+    it('syncs tier and subscription from Stripe, not the email', function () {
         $this->stripe->respond('GET', "/v1/customers/{$this->customer}", [
             'id'            => $this->customer,
             'object'        => 'customer',
@@ -148,14 +136,14 @@ describe('mergeStripeCustomer (checkout success)', function () {
         ]);
 
         $this->kirby->impersonate('kirby');
-        // update() and changeEmail() on the same instance — must keep working with Kirby 5 immutable models
         expect(freshUser('jane@example.com')->mergeStripeCustomer())->toBeTrue();
 
         $retrieve = $this->stripe->requestsTo('GET', "/v1/customers/{$this->customer}");
         expect($retrieve[0]['params']['expand'])->toBe(['subscriptions']);
 
-        $user = freshUser('jane.billing@example.com');
-        expect($user)->not->toBeNull()
+        $user = freshUser('jane@example.com');
+        expect(freshUser('jane.billing@example.com'))->toBeNull()
+            ->and($user)->not->toBeNull()
             ->and($user->tier()->value())->toBe('Lifetime')
             ->and($user->stripe_subscription()->value())->toBe('sub_999')
             ->and($user->stripe_status()->value())->toBe('active');
@@ -177,7 +165,7 @@ describe('mergeStripeCustomer (checkout success)', function () {
         kirby()->user()->mergeStripeCustomer();
 
         // in-memory models can hide a deleted content file, so read it from disk
-        $content = file_get_contents(freshUser($stripeEmail)->root() . '/user.txt');
+        $content = file_get_contents(freshUser('jane@example.com')->root() . '/user.txt');
         expect($content)->toContain('https://example.com')
             ->toContain($this->customer)
             ->toContain('Tier: Premium');
