@@ -327,3 +327,30 @@ function generateBackgroundColors() {
 
   onReady(init);
 })();
+
+// Masked email addresses (site/plugins/contract-requests): the HTML holds them reversed and base64-encoded in
+// data-mailto / data-mail-text; the real mailto: link is set only when someone points at, taps or focuses it
+(function () {
+  function decode(value) {
+    try { return atob(value).split('').reverse().join(''); } catch (e) { return ''; }
+  }
+
+  function arm(event) {
+    var link = event.target.closest && event.target.closest('a[data-mailto]');
+    if (link) link.href = decode(link.getAttribute('data-mailto'));
+  }
+
+  ['pointerdown', 'mouseover', 'focusin', 'touchstart'].forEach(function (type) {
+    document.addEventListener(type, arm, { passive: true });
+  });
+
+  function reveal() {
+    document.querySelectorAll('[data-mail-text]').forEach(function (el) {
+      el.textContent = decode(el.getAttribute('data-mail-text'));
+      el.removeAttribute('data-mail-text');
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+  else reveal();
+})();

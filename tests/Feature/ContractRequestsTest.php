@@ -13,10 +13,10 @@ function mailtoParts(string $mailto): array
     return ['to' => $address] + $params;
 }
 
-it('prepares a cancellation mail to the imprint address', function () {
+it('prepares a cancellation mail to the cancellation address', function () {
     $mail = mailtoParts(ContractRequests::mailto('cancel'));
 
-    expect($mail['to'])->toBe('impressum@kreativ-anders.de')
+    expect($mail['to'])->toBe('bookmark.cards.cancel@kreativ-anders.de')
         ->and($mail['subject'])->toBe('Cancellation of my Bookmark.cards subscription')
         ->and($mail['body'])->toContain("\r\nI cancel my Bookmark.cards subscription at the next possible date.\r\n")
         ->toContain('Name: ')
@@ -50,6 +50,21 @@ it('shows "Confirm withdrawal" and the mail program hint on /withdraw', function
         ->and($response->body())->toContain('Withdraw from contract here')
         ->toContain('>Confirm withdrawal</a>')
         ->toContain('needs a mail program');
+});
+
+it('never shows the address in plain text', function () {
+    foreach (['cancel', 'withdraw'] as $page) {
+        $html = kirby()->render($page)->body();
+
+        expect($html)->not->toContain('bookmark.cards.cancel@')
+            ->not->toContain('mailto:bookmark')
+            ->toContain('bookmark.cards.cancel (at) kreativ-anders (dot) de')
+            ->toContain('data-mailto="' . esc(ContractRequests::mask(ContractRequests::mailto($page)), 'attr') . '"');
+    }
+});
+
+it('masks reversibly', function () {
+    expect(strrev(base64_decode(ContractRequests::mask(ContractRequests::mailto('cancel')))))->toBe(ContractRequests::mailto('cancel'));
 });
 
 it('rejects unknown request types', function () {
