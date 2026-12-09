@@ -59,3 +59,6 @@ assets/css/prepros.config
 # PowerShell: New-Item -ItemType Junction -Path .claude/skills/brand-logos -Target .agents/skills/brand-logos
 /.claude/skills/brand-logos
 /.claude/skills/dark-logos
+
+# Playwright MCP screenshots and logs
+/.playwright-mcp

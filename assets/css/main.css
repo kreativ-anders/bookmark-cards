@@ -795,13 +795,15 @@ article > footer {
   color: var(--muted);
 }
 
-input[type="submit"].danger {
+input[type="submit"].danger,
+a[role="button"].danger {
   background: transparent;
   border-color: var(--danger);
   color: var(--danger);
 }
 
-input[type="submit"].danger:hover {
+input[type="submit"].danger:hover,
+a[role="button"].danger:hover {
   background: var(--danger);
   border-color: var(--danger);
   color: var(--surface);
@@ -826,6 +828,11 @@ input[type="submit"].danger:hover {
 .account-page h3 {
   font-size: 1rem;
   margin-bottom: .5rem;
+}
+
+/* footer links jump to #cancel-contract and #withdraw: keep the heading below the sticky nav */
+.account-page section[id] {
+  scroll-margin-top: 6rem;
 }
 
 .account-page label:has(input[type="checkbox"]) {

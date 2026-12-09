@@ -1,3 +1,22 @@
+<?php
+  // Content Security Policy (#53) for every page with this header; the Panel sends its own headers.
+  // Scripts keep 'unsafe-inline' for the inline handlers (onclick in bookmarks.php, onsubmit in user.php) and
+  // the small inline scripts here and in footer.php; the policy still limits where scripts, data and forms may go.
+  $kirby->response()->header('Content-Security-Policy', implode('; ', [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://api.pirsch.io",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    "connect-src 'self' https://api.pirsch.io",
+    "worker-src 'self'",
+    "manifest-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'self'",
+  ]));
+?>
 <!DOCTYPE html>
 <html lang="en">
 

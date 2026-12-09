@@ -18,6 +18,10 @@ In your settings you can export your data and delete your account. Deleting remo
 
 We note the date of your last visit. Free accounts may be deleted with all their data after 12 months or more of inactivity. Premium accounts are not affected.
 
+### Cancellation and withdrawal
+
+If you cancel or withdraw by email, we keep that email and reply to confirm it. We need it to process your request and to prove it later (Art. 6(1)(b) and (c) GDPR). We keep it as long as the law requires for business records.
+
 ### Payments through Stripe
 
 Your email address is shared with Stripe (Stripe Payments Europe, Ltd., Dublin, Ireland) so Premium can be paid. Payment details go to Stripe only and never reach us. (link: https://stripe.com/privacy text: Stripe's privacy policy target: _blank) applies (Art. 6(1)(b) GDPR).

@@ -16,7 +16,7 @@ Unlimited bookmarks. Price and billing period are shown under (link: /#pricing t
 
 ### Cancel anytime
 
-In your settings under *Manage Subscriptions*, see (link: cancel text: Cancel subscription). Forgot your login? Write us through the (link: https://kreativ-anders.de/kontakt text: contact form target: _blank). Premium stays active until the end of the period you already paid for, then your account becomes Free. Until then you can undo the cancellation.
+Cancel in your settings under *Manage Subscriptions*, or without login on (link: cancel text: Cancel subscription). Premium runs until the end of the period you paid for, then your account switches to Free. Until then you can undo the cancellation.
 
 ### Delete your account
 
@@ -28,7 +28,7 @@ Free accounts may be deleted, including all bookmarks, after 12 months or more o
 
 ### Changed your mind?
 
-You can withdraw within 14 days of buying Premium. Write to us through the (link: https://kreativ-anders.de/kontakt text: contact form target: _blank) and you get your money back.
+You can withdraw within 14 days of buying Premium without giving a reason and get your money back: (link: cancel#withdraw text: Withdraw from contract).
 
 ### No guarantee
 

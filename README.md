@@ -36,6 +36,8 @@ Production settings go into the git-ignored `site/config/config.<domain>.php` on
 'cookie'  => ['key'  => '…'],
 ```
 
+The cancellation and withdrawal buttons on `/cancel` are mailto links with a prepared subject and text (`site/plugins/contract-requests`), sent to `bookmark.cards.cancel@kreativ-anders.de` (option `kreativ-anders.contract-requests.to`). The address is masked in the HTML and only turned into a link by `assets/js/main.js` when the button is used. The server sends no mail.
+
 Changing `cookie.key` invalidates existing login cookies once. The Panel runs without the Vue template compiler (`panel.vue.compiler => false`), so Panel plugins must ship precompiled.
 
 `kirby/` and `vendor/` are not committed. Built assets (`assets/css/main.min.css`, `assets/js/main.min.js`, `offline.min.js`) are committed, so no Node.js is needed on the server.
