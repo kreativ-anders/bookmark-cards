@@ -30,3 +30,10 @@ Cypress.on('window:before:load', (win) => {
     win.navigator.serviceWorker.getRegistrations().then((registrations) => registrations.forEach((r) => r.unregister()));
   }
 });
+
+// Every Content-Security-Policy violation (site/snippets/header.php) fails the test
+Cypress.on('window:before:load', (win) => {
+  win.addEventListener('securitypolicyviolation', (event) => {
+    throw new Error(`CSP violation: ${event.violatedDirective} blocked ${event.blockedURI || 'inline code'}`);
+  });
+});
