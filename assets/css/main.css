@@ -795,13 +795,15 @@ article > footer {
   color: var(--muted);
 }
 
-input[type="submit"].danger {
+input[type="submit"].danger,
+a[role="button"].danger {
   background: transparent;
   border-color: var(--danger);
   color: var(--danger);
 }
 
-input[type="submit"].danger:hover {
+input[type="submit"].danger:hover,
+a[role="button"].danger:hover {
   background: var(--danger);
   border-color: var(--danger);
   color: var(--surface);
@@ -830,16 +832,6 @@ input[type="submit"].danger:hover {
 
 .account-page label:has(input[type="checkbox"]) {
   margin-bottom: 1.5rem;
-}
-
-/* Cancellation form: optional reason (site/plugins/contract-requests) */
-.contract-request details {
-  margin-bottom: 1.25rem;
-}
-
-.contract-request summary {
-  cursor: pointer;
-  margin-bottom: .75rem;
 }
 
 /* Error page (404) -------------------------------------------------------- */

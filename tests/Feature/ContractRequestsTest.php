@@ -1,112 +1,57 @@
 <?php
 
-use Kirby\Data\Json;
-use Kirby\Email\Email;
-
 /*
-| Cancellation (§ 312k BGB) and withdrawal (§ 356a BGB) without login: site/plugins/contract-requests
+| Cancellation (§ 312k BGB) and withdrawal (§ 356a BGB) without login: mailto buttons, site/plugins/contract-requests
 */
 
-function storedRequests(): array
+/** Decoded parts of a mailto: link */
+function mailtoParts(string $mailto): array
 {
-    return array_map(fn ($file) => Json::read($file), glob(ContractRequests::root() . '/*.json') ?: []);
+    [$address, $query] = explode('?', substr($mailto, strlen('mailto:')), 2);
+    parse_str($query, $params);
+
+    return ['to' => $address] + $params;
 }
 
-const VALID_CANCEL = ['name' => 'Jane Doe', 'email' => 'Jane@Example.com'];
+it('prepares a cancellation mail to the imprint address', function () {
+    $mail = mailtoParts(ContractRequests::mailto('cancel'));
 
-describe('cancellation', function () {
-    it('stores the request and mails a confirmation of receipt and an operator copy', function () {
-        $result = ContractRequests::submit('cancel', VALID_CANCEL);
-
-        expect($result['errors'])->toBe([])
-            ->and($result['request']['data']['email'])->toBe('jane@example.com')
-            ->and($result['request']['mailed'])->toBe(['customer' => true, 'operator' => true])
-            ->and(storedRequests())->toHaveCount(1)
-            ->and(Email::$emails)->toHaveCount(2);
-
-        [$customer, $operator] = Email::$emails;
-
-        expect(array_keys($customer->to()))->toBe(['jane@example.com'])
-            ->and($customer->subject())->toBe('Bookmark.cards: we received your cancellation')
-            ->and($customer->body()->text())->toContain('We received your cancellation on')
-            ->toContain('ordinary, at the end of the paid period')
-            ->toContain($result['request']['id'])
-            ->and(array_keys($operator->to()))->toBe(['impressum@kreativ-anders.de'])
-            ->and($operator->replyTo())->toBe('jane@example.com')
-            ->and($operator->body()->text())->toContain('no account with this email');
-    });
-
-    it('notes the matching account for the operator', function () {
-        $user   = registerUser('jane@example.com');
-        $result = ContractRequests::submit('cancel', VALID_CANCEL);
-
-        expect($result['request']['account']['id'])->toBe($user->id())
-            ->and(Email::$emails[1]->body()->text())->toContain($user->id());
-    });
-
-    it('is extraordinary when a reason is given', function () {
-        $result = ContractRequests::submit('cancel', ['reason' => 'Moving away'] + VALID_CANCEL);
-
-        expect($result['errors'])->toBe([])
-            ->and(ContractRequests::text($result['request']))->toContain('extraordinary (for good cause)')
-            ->toContain('Reason: Moving away');
-    });
-
-    it('rejects a missing name and an invalid email', function () {
-        $result = ContractRequests::submit('cancel', ['name' => ' ', 'email' => 'nope']);
-
-        expect(array_keys($result['errors']))->toBe(['name', 'email'])
-            ->and(storedRequests())->toBe([])
-            ->and(Email::$emails)->toBe([]);
-    });
-
-    it('keeps the request when the mail cannot be sent', function () {
-        Email::$debug = false;
-        // no SMTP and an invalid sender: PHPMailer refuses before anything leaves the machine
-        $this->kirby = $this->kirby->clone(['options' => ['kreativ-anders.contract-requests.from' => 'not an address']]);
-
-        $result = ContractRequests::submit('cancel', VALID_CANCEL);
-
-        expect($result['request']['mailed'])->toBe(['customer' => false, 'operator' => false])
-            ->and(storedRequests())->toHaveCount(1);
-    });
+    expect($mail['to'])->toBe('impressum@kreativ-anders.de')
+        ->and($mail['subject'])->toBe('Cancellation of my Bookmark.cards subscription')
+        ->and($mail['body'])->toContain("\r\nI cancel my Bookmark.cards subscription at the next possible date.\r\n")
+        ->toContain('Name: ')
+        ->not->toContain('reason');
 });
 
-describe('withdrawal', function () {
-    it('stores the request and confirms the refund', function () {
-        $result = ContractRequests::submit('withdraw', ['reason' => 'ignored'] + VALID_CANCEL);
+it('prepares a withdrawal mail', function () {
+    $mail = mailtoParts(ContractRequests::mailto('withdraw'));
 
-        expect($result['errors'])->toBe([])
-            ->and($result['request']['data'])->toBe(['name' => 'Jane Doe', 'email' => 'jane@example.com'])
-            ->and(Email::$emails[0]->subject())->toBe('Bookmark.cards: we received your withdrawal')
-            ->and(Email::$emails[0]->body()->text())->toContain('refund');
-    });
-
-    it('shows the form with "Confirm withdrawal" to guests', function () {
-        $response = kirby()->render('withdraw');
-
-        expect($response->code())->toBe(200)
-            ->and($response->body())->toContain('Withdraw from contract here')
-            ->toContain('value="Confirm withdrawal"');
-    });
+    expect($mail['subject'])->toBe('Withdrawal from my Bookmark.cards contract')
+        ->and($mail['body'])->toContain('I withdraw from my Bookmark.cards contract')
+        ->toContain('Bought on: ');
 });
 
-it('shows the confirmation after the redirect, once', function () {
-    $result = ContractRequests::submit('cancel', VALID_CANCEL);
-    kirby()->session()->set('contract-request', $result['request']);
-
-    expect(kirby()->render('cancel')->body())->toContain('Cancellation received')
-        ->toContain('We sent this confirmation to jane@example.com')
-        ->and(kirby()->render('cancel')->body())->toContain('value="Cancel now"');
+it('encodes spaces as %20, not +', function () {
+    expect(ContractRequests::mailto('cancel'))->toContain('subject=Cancellation%20of%20my')
+        ->not->toContain('+');
 });
 
-it('does not show a cancellation confirmation on the withdrawal page', function () {
-    $result = ContractRequests::submit('cancel', VALID_CANCEL);
-    kirby()->session()->set('contract-request', $result['request']);
+it('fills in the email of a logged-in user', function () {
+    registerUser('jane@example.com');
+    $this->kirby->impersonate('jane@example.com');
 
-    expect(kirby()->render('withdraw')->body())->not->toContain('Cancellation received');
+    expect(mailtoParts(ContractRequests::mailto('cancel'))['body'])->toContain('Email of my account: jane@example.com');
+});
+
+it('shows "Confirm withdrawal" and the mail program hint on /withdraw', function () {
+    $response = kirby()->render('withdraw');
+
+    expect($response->code())->toBe(200)
+        ->and($response->body())->toContain('Withdraw from contract here')
+        ->toContain('>Confirm withdrawal</a>')
+        ->toContain('needs a mail program');
 });
 
 it('rejects unknown request types', function () {
-    ContractRequests::submit('delete', VALID_CANCEL);
+    ContractRequests::mailto('delete');
 })->throws(InvalidArgumentException::class);

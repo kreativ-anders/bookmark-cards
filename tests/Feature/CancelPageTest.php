@@ -16,7 +16,8 @@ function cancelPage(): string
 it('explains login and shows the cancellation form to guests', function () {
     expect(cancelPage())->toContain('Log in')
         ->toContain('Cancel contracts here')
-        ->toContain('value="Cancel now"')
+        ->toContain('>Cancel now</a>')
+        ->toContain('needs a mail program')
         ->toContain('Nothing was charged');
 });
 
@@ -25,7 +26,7 @@ it('tells users without subscription that there is nothing to cancel', function 
     $this->kirby->impersonate('jane@example.com');
 
     expect(cancelPage())->toContain('Nothing to cancel')
-        ->toContain('value="' . esc('jane@example.com', 'attr') . '"'); // the form is still there, prefilled
+        ->toContain('>Cancel now</a>'); // the button is always there
 });
 
 it('links premium users to the Stripe portal', function () {

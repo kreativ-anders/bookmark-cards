@@ -36,13 +36,7 @@ Production settings go into the git-ignored `site/config/config.<domain>.php` on
 'cookie'  => ['key'  => '…'],
 ```
 
-The cancellation (`/cancel`) and withdrawal (`/withdraw`) forms mail a confirmation to the customer and a copy to the operator (`site/plugins/contract-requests`), and store each request as JSON in `site/requests/` (git-ignored). Configure the mail transport there. The sender must be a mailbox of a domain that allows the server to send, not bookmark.cards:
-
-```php
-'email' => ['transport' => ['type' => 'smtp', 'host' => '…', 'port' => 465, 'security' => 'ssl', 'auth' => true, 'username' => '…', 'password' => '…']],
-'kreativ-anders.contract-requests.from' => '…', // sender (default: the imprint address)
-'kreativ-anders.contract-requests.to'   => '…', // operator copy (default: the imprint address)
-```
+The cancellation (`/cancel`) and withdrawal (`/withdraw`) buttons are mailto links with a prepared subject and text (`site/plugins/contract-requests`), sent to the imprint address unless `kreativ-anders.contract-requests.to` is set. The server sends no mail.
 
 Changing `cookie.key` invalidates existing login cookies once. The Panel runs without the Vue template compiler (`panel.vue.compiler => false`), so Panel plugins must ship precompiled.
 

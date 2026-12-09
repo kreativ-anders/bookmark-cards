@@ -36,10 +36,6 @@ Icon
 /site/sessions/*
 !/site/sessions/index.html
 
-# Cancellation and withdrawal requests (site/plugins/contract-requests)
-# ---------------
-/site/requests
-
 # License
 # ---------------
 /site/config/.license

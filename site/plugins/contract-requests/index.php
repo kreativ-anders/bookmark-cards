@@ -1,217 +1,73 @@
 <?php
 
-use Kirby\Data\Json;
-use Kirby\Filesystem\Dir;
-use Kirby\Toolkit\Str;
-use Kirby\Toolkit\V;
-
 /**
  * Cancellation (§ 312k BGB, /cancel) and withdrawal (§ 356a BGB, /withdraw) without login.
  *
- * The customer fills in the form and confirms with "Cancel now" / "Confirm withdrawal". The request is stored
- * as JSON in site/requests (git-ignored), the customer gets a confirmation of receipt by email (text form,
- * with date and time) and the operator a copy to process it in Stripe. Nothing is changed in Stripe here:
- * without login anyone could enter someone else's email.
+ * "Cancel now" / "Confirm withdrawal" are mailto links: they open the customer's mail program with subject and
+ * text filled in. Nothing is stored or sent by the server; the operator processes the mail in Stripe.
  *
- * Options (config.<host>.php):
- * - email.transport                          Kirby's mail transport (SMTP), without it PHP's mail() is used
- * - kreativ-anders.contract-requests.from     sender, must be a mailbox of kreativ-anders.de (bookmark.cards has SPF -all)
- * - kreativ-anders.contract-requests.to      operator address for the copy
- * - kreativ-anders.contract-requests.root    storage folder, default site/requests
+ * Option (config.<host>.php):
+ * - kreativ-anders.contract-requests.to   recipient, default: the imprint address
  */
 class ContractRequests
 {
     public const TYPES = ['cancel', 'withdraw'];
 
-    public static function root(): string
+    public static function recipient(): string
     {
-        return option('kreativ-anders.contract-requests.root') ?? kirby()->root('site') . '/requests';
+        return option('kreativ-anders.contract-requests.to', 'impressum@kreativ-anders.de');
     }
 
-    /** Prefilled form values: the logged-in user's email */
-    public static function defaults(): array
-    {
-        $user = kirby()->user();
-
-        return [
-            'name'   => '',
-            'email'  => $user ? (string)$user->email() : '',
-            'reason' => '',
-        ];
-    }
-
-    /**
-     * Validates, stores and confirms a request. Every account has at most one subscription, so the account email
-     * identifies the contract. A cancellation with a reason is extraordinary (for good cause), without one it ends
-     * at the end of the paid period.
-     *
-     * @return array{data: array, errors: array, request: array|null}
-     */
-    public static function submit(string $type, array $input): array
+    /** Subject and text of the prepared mail; the logged-in user's email is filled in */
+    public static function mail(string $type): array
     {
         if (!in_array($type, static::TYPES, true)) {
             throw new InvalidArgumentException('Unknown request type: ' . $type);
         }
 
-        $field = fn (string $key, int $max = 200) => Str::substr(trim(is_string($input[$key] ?? null) ? $input[$key] : ''), 0, $max);
+        $user  = kirby()->user();
+        $email = $user ? (string)$user->email() : '';
 
-        $data = [
-            'name'  => $field('name'),
-            'email' => Str::lower($field('email')),
-        ];
         if ($type === 'cancel') {
-            $data['reason'] = $field('reason', 2000);
-        }
-
-        $errors = [];
-
-        if ($data['name'] === '') {
-            $errors['name'] = 'Please enter your name';
-        }
-        if (V::email($data['email']) === false) {
-            $errors['email'] = 'Please enter a valid email address';
-        }
-
-        if ($errors !== []) {
-            return ['data' => $data + static::defaults(), 'errors' => $errors, 'request' => null];
-        }
-
-        $account = kirby()->users()->findBy('email', $data['email']);
-        $request = [
-            'id'       => date('Ymd-His') . '-' . $type . '-' . Str::random(6, 'alphaNum'),
-            'type'     => $type,
-            'received' => date('c'),
-            'data'     => $data,
-            // for the operator: is there an account with this email, and its subscription
-            'account'  => $account ? [
-                'id'              => $account->id(),
-                'tier'            => (string)$account->tier(),
-                'stripe_customer' => (string)$account->stripe_customer(),
-            ] : null,
-            'mailed'   => [],
-        ];
-
-        $request['mailed'] = static::mail($request);
-        static::store($request);
-
-        return ['data' => $data, 'errors' => [], 'request' => $request];
-    }
-
-    protected static function store(array $request): void
-    {
-        Dir::make(static::root());
-        Json::write(static::root() . '/' . $request['id'] . '.json', $request);
-    }
-
-    /** Sends the confirmation and the operator copy; a failed mail never loses the stored request */
-    protected static function mail(array $request): array
-    {
-        $from   = option('kreativ-anders.contract-requests.from', 'impressum@kreativ-anders.de');
-        $to     = option('kreativ-anders.contract-requests.to', 'impressum@kreativ-anders.de');
-        $body   = static::text($request);
-        $what   = $request['type'] === 'cancel' ? 'cancellation' : 'withdrawal';
-        $result = [];
-
-        $mails = [
-            'customer' => [
-                'to'      => $request['data']['email'],
-                'replyTo' => $to,
-                'subject' => 'Bookmark.cards: we received your ' . $what,
-                'body'    => $body,
-            ],
-            'operator' => [
-                'to'      => $to,
-                'replyTo' => $request['data']['email'],
-                'subject' => 'Bookmark.cards: ' . $what . ' ' . $request['id'],
-                'body'    => $body . "\n\nAccount: " . ($request['account'] ? json_encode($request['account'], JSON_UNESCAPED_SLASHES) : 'no account with this email') . "\n",
-            ],
-        ];
-
-        foreach ($mails as $key => $mail) {
-            try {
-                kirby()->email(['from' => $from, 'fromName' => 'Bookmark.cards'] + $mail);
-                $result[$key] = true;
-            } catch (Throwable $e) {
-                error_log('contract-requests: ' . $key . ' mail for ' . $request['id'] . ' failed: ' . $e->getMessage());
-                $result[$key] = false;
-            }
-        }
-
-        return $result;
-    }
-
-    /** The confirmation of receipt, also shown on the page */
-    public static function text(array $request): string
-    {
-        $data     = $request['data'];
-        $received = date('F j, Y, H:i T', strtotime($request['received']));
-
-        if ($request['type'] === 'cancel') {
-            $lines = [
-                'We received your cancellation on ' . $received . '.',
-                '',
-                'Name: ' . $data['name'],
-                'Email: ' . $data['email'],
-                'Contract: your Bookmark.cards subscription',
-                'Kind: ' . ($data['reason'] !== '' ? 'extraordinary (for good cause)' : 'ordinary, at the end of the paid period'),
+            return [
+                'subject' => 'Cancellation of my Bookmark.cards subscription',
+                'body'    => implode("\n", [
+                    'Hello,',
+                    '',
+                    'I cancel my Bookmark.cards subscription at the next possible date.',
+                    '',
+                    'Name: ',
+                    'Email of my account: ' . $email,
+                    '',
+                    'Please confirm the cancellation and the end date.',
+                ]),
             ];
-            if ($data['reason'] !== '') {
-                $lines[] = 'Reason: ' . $data['reason'];
-            }
-            $lines[] = '';
-            $lines[] = $data['reason'] !== ''
-                ? 'We check the reason and confirm the end of your contract by email.'
-                : 'Your subscription ends at the end of the period you already paid for. Nothing is charged after that. We confirm the exact end date by email.';
-        } else {
-            $lines = [
-                'We received your withdrawal on ' . $received . '.',
-                '',
-                'Name: ' . $data['name'],
-                'Email: ' . $data['email'],
-                'Contract: your Bookmark.cards subscription',
-                '',
-            ];
-            $lines[] = 'We end your subscription and refund the payment within 14 days, to the payment method you used.';
         }
 
-        $lines[] = '';
-        $lines[] = 'Reference: ' . $request['id'];
-        $lines[] = '';
-        $lines[] = 'kreativ-anders, Manuel Steinberg, Am Tennisplatz 2, 91126 Rednitzhembach, Germany';
-
-        return implode("\n", $lines);
+        return [
+            'subject' => 'Withdrawal from my Bookmark.cards contract',
+            'body'    => implode("\n", [
+                'Hello,',
+                '',
+                'I withdraw from my Bookmark.cards contract (Premium subscription).',
+                '',
+                'Name: ',
+                'Email of my account: ' . $email,
+                'Bought on: ',
+                '',
+                'Please confirm the withdrawal and refund my payment.',
+            ]),
+        ];
     }
 
-    /** Shared controller of /cancel and /withdraw: Post/Redirect/Get, the confirmation survives via the session */
-    public static function controller(string $type): array
+    /** mailto: link with subject and text (RFC 6068: %20 for spaces, %0D%0A for line breaks) */
+    public static function mailto(string $type): string
     {
-        $kirby   = kirby();
-        $page    = $kirby->site()->page($type);
-        $form    = ['data' => static::defaults(), 'errors' => [], 'request' => null];
-        $session = $kirby->session();
+        $mail = static::mail($type);
 
-        if ($kirby->request()->is('POST') && get('contract_request') !== null) {
-            if (csrf(get('csrf')) !== true) {
-                $form['errors']['csrf'] = 'The form expired, please send it again';
-            } elseif (get('website')) {
-                // honeypot (hidden field people never fill): nothing is stored or sent
-                go($page->url());
-            } else {
-                $form = static::submit($type, $kirby->request()->body()->toArray());
-
-                if ($form['request'] !== null) {
-                    $session->set('contract-request', $form['request']);
-                    go($page->url() . '#received');
-                }
-            }
-        }
-
-        $received = $session->pull('contract-request');
-        if (is_array($received) && ($received['type'] ?? null) === $type) {
-            $form['request'] = $received;
-        }
-
-        return ['form' => $form];
+        return 'mailto:' . static::recipient()
+            . '?subject=' . rawurlencode($mail['subject'])
+            . '&body=' . rawurlencode(str_replace("\n", "\r\n", $mail['body']));
     }
 }
 

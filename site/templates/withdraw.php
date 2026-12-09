@@ -12,7 +12,7 @@
       <p>You can withdraw from Premium within 14 days of buying it, without giving a reason. You get your money back and your account becomes <?= esc(option('kreativ-anders.memberkit.tiers')[0]['name']) ?>. Your bookmarks stay.</p>
     </header>
 
-    <?php snippet('contract-request', ['type' => 'withdraw', 'form' => $form]) ?>
+    <?php snippet('contract-request', ['type' => 'withdraw']) ?>
 
     <footer>
       <p><small>Want to stop after the paid period instead? <a href="<?= url('cancel') ?>">Cancel your subscription</a>.</small></p>

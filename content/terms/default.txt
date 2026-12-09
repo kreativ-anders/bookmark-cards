@@ -16,7 +16,7 @@ Unlimited bookmarks. Price and billing period are shown under (link: /#pricing t
 
 ### Cancel anytime
 
-In your settings under *Manage Subscriptions*, or without login through the form at (link: cancel text: Cancel contracts here). You get a confirmation by email. Premium stays active until the end of the period you already paid for, then your account becomes Free. Until then you can undo the cancellation.
+In your settings under *Manage Subscriptions*, or without login by email, see (link: cancel text: Cancel contracts here). We confirm the cancellation by email. Premium stays active until the end of the period you already paid for, then your account becomes Free. Until then you can undo the cancellation.
 
 ### Delete your account
 
@@ -28,7 +28,7 @@ Free accounts may be deleted, including all bookmarks, after 12 months or more o
 
 ### Changed your mind?
 
-You can withdraw within 14 days of buying Premium, without giving a reason. Use the form at (link: withdraw text: Withdraw from contract) and you get your money back. You get a confirmation by email.
+You can withdraw within 14 days of buying Premium, without giving a reason. See (link: withdraw text: Withdraw from contract) and you get your money back. We confirm the withdrawal by email.
 
 ### No guarantee
 

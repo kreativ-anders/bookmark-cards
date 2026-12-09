@@ -51,13 +51,8 @@ uses()
                 'kreativ-anders.memberkit.publicKey'     => 'pk_test_fake',
                 'kreativ-anders.memberkit.webhookSecret' => 'whsec_fake',
                 'kreativ-anders.memberkit.tiers'         => TEST_TIERS,
-                'kreativ-anders.contract-requests.root'  => $this->tmp . '/requests',
             ],
         ]);
-
-        // collect emails instead of sending them
-        Kirby\Email\Email::$debug  = true;
-        Kirby\Email\Email::$emails = [];
     })
     ->afterEach(function () {
         // Kirby writes changed sessions on shutdown, when the temp folder is long gone

@@ -1,40 +1,25 @@
-// Cancellation (§ 312k BGB) and withdrawal (§ 356a BGB) without login: site/plugins/contract-requests
+// Cancellation (§ 312k BGB) and withdrawal (§ 356a BGB) without login: mailto buttons, site/plugins/contract-requests
 describe('Contract requests', () => {
   beforeEach(() => {
     cy.blockAnalytics();
   });
 
-  it('reaches the cancellation form from the footer and confirms it', () => {
+  it('reaches "Cancel now" from the footer', () => {
     cy.visit('/');
     cy.contains('footer a', 'Cancel contracts here').click();
 
-    cy.get('#cancel-form form').within(() => {
-      cy.get('input[name="contract_request"]').click();
-    });
-    cy.get('#cancel-form [aria-invalid="true"]').should('have.length', 2);
-    cy.get('#cancel-form details').should('not.have.attr', 'open');
-
-    cy.get('#cancel-form form').within(() => {
-      cy.get('input[name="name"]').type('Cypress Test');
-      cy.get('input[name="email"]').type('cypress-cancel@example.com');
-      cy.get('input[name="contract_request"]').should('have.value', 'Cancel now').click();
-    });
-
-    cy.get('#received').should('contain', 'Cancellation received').and('contain', 'cypress-cancel@example.com');
-    cy.reload();
-    cy.get('#received').should('not.exist');
+    cy.contains('#cancel-form a[role="button"]', 'Cancel now')
+      .should('have.attr', 'href')
+      .and('match', /^mailto:[^?]+\?subject=Cancellation%20of%20my%20Bookmark\.cards%20subscription&body=/);
+    cy.get('#cancel-form').should('contain', 'needs a mail program');
   });
 
-  it('reaches the withdrawal form from the footer and confirms it', () => {
+  it('reaches "Confirm withdrawal" from the footer', () => {
     cy.visit('/');
     cy.contains('footer a', 'Withdraw from contract').click();
 
-    cy.get('#withdraw-form form').within(() => {
-      cy.get('input[name="name"]').type('Cypress Test');
-      cy.get('input[name="email"]').type('cypress-withdraw@example.com');
-      cy.get('input[name="contract_request"]').should('have.value', 'Confirm withdrawal').click();
-    });
-
-    cy.get('#received').should('contain', 'Withdrawal received');
+    cy.contains('#withdraw-form a[role="button"]', 'Confirm withdrawal')
+      .should('have.attr', 'href')
+      .and('match', /^mailto:[^?]+\?subject=Withdrawal%20from%20my%20Bookmark\.cards%20contract&body=/);
   });
 });
