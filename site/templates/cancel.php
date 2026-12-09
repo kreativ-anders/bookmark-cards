@@ -1,10 +1,10 @@
 <?php
 /**
- * How to cancel Premium (linked in the footer); also Stripe's return page for an aborted checkout
+ * How to cancel Premium (linked in the footer); also Stripe's return page for an aborted checkout.
+ * The form below is the cancellation button of § 312k BGB: reachable without login (site/plugins/contract-requests).
  */
   $user    = $kirby->user();
   $tiers   = option('kreativ-anders.memberkit.tiers');
-  $contact = 'https://kreativ-anders.de/kontakt';
 ?>
 <?php snippet('header') ?>
 
@@ -25,7 +25,7 @@
       </section>
       <?php else: ?>
       <section>
-        <h3>Cancel now</h3>
+        <h3>Cancel in your account</h3>
         <p>Open <em>Manage Subscriptions</em> and choose <em>Cancel subscription</em>. You get a confirmation right there.</p>
         <a role="button" class="contrast" data-no-instant data-pirsch-event="Manage Subscription" href="<?= url($user->getStripePortalURL()) ?>">Manage Subscriptions</a>
       </section>
@@ -47,15 +47,12 @@
         <a role="button" class="contrast" href="<?= url('login') ?>">Log in</a>
       </section>
 
-      <section>
-        <h3>Forgot your login?</h3>
-        <p>Write us through the contact form of kreativ-anders. Include the email of your Bookmark.cards account. We cancel at the end of the paid period and confirm it by email.</p>
-        <a role="button" class="outline" href="<?= $contact ?>" target="_blank" rel="noopener">Contact form</a>
-      </section>
-
     <?php endif ?>
 
+    <?php snippet('contract-request', ['type' => 'cancel', 'form' => $form]) ?>
+
     <footer>
+      <p><small>Bought Premium less than 14 days ago? You can also <a href="<?= url('withdraw') ?>">withdraw from the contract</a> and get your money back.</small></p>
       <p><small>Left the checkout without paying? Nothing was charged.</small></p>
     </footer>
   </article>
