@@ -87,3 +87,74 @@ describe('event dispatch', function () {
         expect(site()->handleStripeWebhook($event, stripeSignature($event)))->toBe(500);
     });
 });
+
+describe('webhook secret rotation', function () {
+
+    it('accepts events signed with any configured secret', function (string $signedWith) {
+        $this->kirby = $this->kirby->clone(['options' => ['kreativ-anders.memberkit.webhookSecret' => ['whsec_new', 'whsec_old']]]);
+        $event = stripeEvent('customer.subscription.updated', stripeSubscription($this->customer, 'price_basic', 'active', 'sub_1')->toArray());
+
+        expect(site()->handleStripeWebhook($event, stripeSignature($event, $signedWith)))->toBe(200)
+            ->and(freshUser('jane@example.com')->tier()->value())->toBe('Basic');
+    })->with(['new endpoint' => 'whsec_new', 'old endpoint' => 'whsec_old']);
+
+    it('rejects events signed with none of the configured secrets', function () {
+        $this->kirby = $this->kirby->clone(['options' => ['kreativ-anders.memberkit.webhookSecret' => ['whsec_new', 'whsec_old']]]);
+
+        expect(site()->handleStripeWebhook($this->emailEvent, stripeSignature($this->emailEvent, 'whsec_attacker')))->toBe(400);
+    });
+
+    it('rejects invalid JSON with a list of secrets', function () {
+        $this->kirby = $this->kirby->clone(['options' => ['kreativ-anders.memberkit.webhookSecret' => ['whsec_new', 'whsec_old']]]);
+
+        expect(site()->handleStripeWebhook('not json', stripeSignature('not json', 'whsec_old')))->toBe(400);
+    });
+
+    it('fails closed when the list holds no usable secret', function (array $secrets) {
+        $this->kirby = $this->kirby->clone(['options' => ['kreativ-anders.memberkit.webhookSecret' => $secrets]]);
+
+        expect(site()->handleStripeWebhook($this->emailEvent, stripeSignature($this->emailEvent, 'whsec_xxx')))->toBe(500);
+    })->with(['empty list' => [[]], 'empty strings' => [['', '']], 'placeholder' => [['whsec_new', 'whsec_xxx']]]);
+});
+
+/*
+| Real subscription objects from the Stripe sandbox (anonymized), as rendered by the
+| live endpoint's API version (2020-08-27) and the SDK's version (2026-11-18.endive):
+| both must lead to the same user state before the endpoint is moved to the new version.
+*/
+function stripeFixture(string $name, string $customer): array
+{
+    $object = json_decode(file_get_contents(PROJECT_ROOT . '/tests/Fixtures/stripe/' . $name . '.json'), true);
+    $object['customer'] = $customer;
+
+    return $object;
+}
+
+describe('Stripe API versions', function () {
+
+    it('stores tier, status and end date from a subscription canceled at period end', function (string $version) {
+        $object = stripeFixture('subscription.active-canceling.' . $version, $this->customer);
+        $event  = stripeEvent('customer.subscription.updated', $object);
+
+        expect(site()->handleStripeWebhook($event, stripeSignature($event)))->toBe(200);
+
+        $user = freshUser('jane@example.com');
+        expect($user->tier()->value())->toBe('Basic')
+            ->and($user->stripe_subscription()->value())->toBe('sub_fixture1')
+            ->and($user->stripe_status()->value())->toBe('active')
+            ->and($user->stripe_cancel_at()->value())->toBe(gmdate('c', $object['cancel_at']));
+    })->with(['2020-08-27', '2026-11-18.endive']);
+
+    it('resets the user to the free tier when the subscription ends', function (string $version) {
+        $created = stripeEvent('customer.subscription.created', stripeFixture('subscription.active-canceling.' . $version, $this->customer));
+        $deleted = stripeEvent('customer.subscription.deleted', stripeFixture('subscription.canceled.' . $version, $this->customer));
+
+        expect(site()->handleStripeWebhook($created, stripeSignature($created)))->toBe(200)
+            ->and(site()->handleStripeWebhook($deleted, stripeSignature($deleted)))->toBe(200);
+
+        $user = freshUser('jane@example.com');
+        expect($user->tier()->value())->toBe('Free')
+            ->and($user->stripe_subscription()->isEmpty())->toBeTrue()
+            ->and($user->stripe_cancel_at()->isEmpty())->toBeTrue();
+    })->with(['2020-08-27', '2026-11-18.endive']);
+});
