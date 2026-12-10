@@ -25,6 +25,12 @@ describe('Password reset', () => {
     cy.get('input[name="request"]').click();
 
     cy.contains('If an account exists for this address').should('be.visible');
+
+    // password managers (Apple Keychain) save the new password for this address, not for the code
+    cy.get('main form input[autocomplete="username"]')
+      .should('have.attr', 'readonly');
+    cy.get('main form input[autocomplete="username"]').invoke('val').should('match', /^cy-reset-.+@example\.com$/);
+    cy.get('main form input[autocomplete="one-time-code"]').should('have.attr', 'name', 'code');
     cy.get('input[name="code"]').type('000 000');
     cy.get('input[name="password"]').type('NewPassword1', { log: false });
     cy.get('input[name="complete"]').click();

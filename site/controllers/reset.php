@@ -90,5 +90,7 @@ return function ($kirby) {
     'paused'  => $paused,
     'step'    => PasswordReset::pending() ? 'code' : 'email',
     'next'    => PasswordReset::pending() ? PasswordReset::nextCodeAt() : null,
+    // the address typed in step 1: password managers save the new password for it, not for the code
+    'email'   => PasswordReset::pending() ? (string)$kirby->session()->get('kirby.challenge.email') : '',
   ];
 };
