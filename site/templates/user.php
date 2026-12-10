@@ -8,7 +8,21 @@
   <article>
     <header>
       <h2>Settings</h2>
-      <p><?= esc($user->email()) ?> · <strong><?= esc($user->tier()->or($tiers[0]['name'])) ?></strong></p>
+      <div class="account-meta">
+        <p><?= esc($user->email()) ?> · <strong><?= esc($user->tier()->or($tiers[0]['name'])) ?></strong></p>
+        <div class="account-status">
+          <?php if (EmailVerification::isVerified($user)): ?>
+          <span class="status-badge status-badge--ok"><span aria-hidden="true">✓</span> Verified</span>
+          <?php else: ?>
+          <span class="status-badge status-badge--warn"><span aria-hidden="true">!</span> Not verified</span>
+          <form class="inline-form" action="<?= $page->url() ?>" method="POST">
+            <input type="hidden" name="csrf" value="<?= csrf() ?>">
+            <?php snippet('honeypot') ?>
+            <input class="link-button" type="submit" name="verify" value="Verify now" title="Confirm your email address with a link by email" data-pirsch-event="Verify Email">
+          </form>
+          <?php endif ?>
+        </div>
+      </div>
     </header>
 
     <?php snippet('alert', ['alert' => $alert, 'success' => $success]) ?>
@@ -24,16 +38,6 @@
           <input type="submit" name="update" value="Change Email" data-pirsch-event="Update User Email">
         </fieldset>
       </form>
-      <?php if (EmailVerification::isVerified($user)): ?>
-      <p class="email-status"><small>Verified</small></p>
-      <?php else: ?>
-      <form class="email-status" action="<?= $page->url() ?>" method="POST">
-        <input type="hidden" name="csrf" value="<?= csrf() ?>">
-        <?php snippet('honeypot') ?>
-        <p><small>Not verified. Confirm your address with a link by email. Nothing changes for your account until then.</small></p>
-        <input class="outline" type="submit" name="verify" value="Send verification link" data-pirsch-event="Verify Email">
-      </form>
-      <?php endif ?>
     </section>
 
     <section>
