@@ -95,7 +95,8 @@ return function ($kirby) {
           }
 
           // verification link (information only); verification mails get part of the budget, resets keep the rest
-          if (MailGuard::budgetLeft('verify')) {
+          // bots (honeypot, time trap) get the account like before, but no mail
+          if (MailGuard::isBot() === false && MailGuard::budgetLeft('verify')) {
             try {
               EmailVerification::send($user);
             } catch (Throwable $e) {
@@ -114,6 +115,9 @@ return function ($kirby) {
   if (isset($data['password'])) {
     unset($data['password']);
   }
+
+  // time trap: a verification mail only for forms that were open a moment
+  MailGuard::stampForm();
 
   return [
     'error'   => $error,

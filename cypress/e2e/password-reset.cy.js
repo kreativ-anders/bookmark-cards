@@ -31,9 +31,9 @@ describe('Password reset', () => {
 
     cy.contains('Invalid or expired code.').should('be.visible');
 
-    // start over
-    cy.contains('a', 'send a new code').click();
-    cy.get('input[name="email"]').should('be.visible');
+    // one code per hour: the page says when the next one is possible instead of a dead end
+    cy.contains('You can request a new code in about').should('be.visible');
+    cy.contains('a', 'send a new code').should('not.exist');
   });
 
   it('explains a second request from another browser', () => {
@@ -51,7 +51,7 @@ describe('Password reset', () => {
       // a new browser session: the first code does not work here
       cy.clearCookies();
       request();
-      cy.contains('already requested in the last hour').should('be.visible');
+      cy.contains('already requested').should('contain', 'You can request a new code in about');
     });
   });
 });

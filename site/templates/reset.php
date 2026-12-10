@@ -23,7 +23,11 @@
       </label>
       <input type="submit" name="complete" value="Set new password" data-pirsch-event="Password Reset Completed">
     </form>
+    <?php if ($next !== null): ?>
+    <p><small>No email? Check your spam folder. You can request a new code in about <?= max(1, (int)ceil(($next - time()) / 60)) ?> minutes.</small></p>
+    <?php else: ?>
     <p><small>No email? Check your spam folder or <a href="<?= $page->url() ?>?restart=1">send a new code</a>.</small></p>
+    <?php endif ?>
     <?php else: ?>
     <form action="<?= $page->url() ?>" method="POST">
       <input type="hidden" name="csrf" value="<?= csrf() ?>">

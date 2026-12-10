@@ -147,3 +147,11 @@ it('has the toggle in the Panel', function () {
     expect($user->blueprint()->field('emailVerified')['type'] ?? null)->toBe('toggle')
         ->and($user->blueprint()->field('emailVerifyToken')['type'] ?? null)->toBe('hidden');
 });
+
+it('looks users up by id only, never by email', function () {
+    $user = registerUser('jane@kreativ-anders.de');
+    EmailVerification::markVerified($user);
+
+    expect(EmailVerification::verify('jane@kreativ-anders.de', 'x'))->toBeFalse()
+        ->and(EmailVerification::verify($user->id(), 'x'))->toBeTrue(); // the real link keeps working
+});

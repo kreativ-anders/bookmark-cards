@@ -130,7 +130,9 @@ doesn't burn the code):
 - `verifyChallenge($code)` → `changePassword($password)` → remove `kirby.resetPassword` from the session →
   set `emailVerified` (the code proves the mailbox) → redirect to `/` with "Your password has been changed."
 - Wrong code: "Invalid or expired code." Expired or no challenge in the session: back to step 1.
-- Link "Send a new code" goes back to step 1 (subject to layer 5).
+- While no new code may be sent (layer 5), step 2 says in how many minutes a new one is possible and keeps the
+  current code. Afterwards a link "send a new code" goes back to step 1. The same wait time is shown for an expired
+  code and for a second request from another browser.
 
 Login page: one line "Forgot password?" with a link to `/reset`, next to the existing register link. Nothing
 else on the login page changes.
@@ -146,7 +148,7 @@ Flow:
   `https://bookmark.cards/verify?user=<id>&token=…`, valid 24 h. The user id is not secret; it avoids scanning
   all accounts.
 - After registration (`register.php`, after the user is created and logged in) the link mail is sent through
-  layers 4, 5, 7. A failed mail never fails the registration. Layers 2–3 already ran for the registration form.
+  layers 4, 5, 7. A failed mail never fails the registration. Registrations that fail the honeypot or the time trap get their account as before, but no mail.
 - Account page, section "Email": a line "Verified" or "Not verified". When not verified, a button
   "Send verification link" (own small form, POST + CSRF, `name="verify"`). Existing forms and fields unchanged.
 - Some mail providers open links in mails to scan them, which would verify the address without a click. Accepted:
@@ -183,8 +185,8 @@ Flow:
 
 ## Budget split (decided)
 
-Verification mails (automatic after registration and via the button) may use at most half of the hourly and
-daily budget. The other half is reserved for password resets, so a registration wave (e.g. 100 sign-ups after a
+Verification mails (automatic after registration and via the button) may use at most half of the hourly, daily
+and monthly budget. The other half is reserved for password resets, so a registration wave (e.g. 100 sign-ups after a
 post) never blocks a reset. When the verification half is used up, registration simply sends no mail and the
 account page shows the button; pressing it then shows the "paused" message. Option
 `kreativ-anders.mail-guard.verifyShare` (default 0.5).

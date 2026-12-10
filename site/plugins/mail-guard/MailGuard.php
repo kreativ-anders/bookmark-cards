@@ -71,6 +71,18 @@ class MailGuard
         return 'ok';
     }
 
+    /** When the address may get the next mail of this kind, null if it may now */
+    public static function nextAllowed(string $kind, string $email): ?int
+    {
+        $sent = static::cache()->get('addr.' . $kind . '.' . static::hash($email));
+
+        if (!is_int($sent) || ($next = $sent + (int)static::option('perAddress')) <= time()) {
+            return null;
+        }
+
+        return $next;
+    }
+
     /** A filled honeypot or a form sent too fast (or without having been rendered) */
     public static function isBot(): bool
     {
@@ -142,13 +154,13 @@ class MailGuard
         return (int)static::cache()->get(static::windows()[$window][0], 0);
     }
 
-    /** Verification mails may only use part of the hourly and daily budget, the rest stays for resets */
+    /** Verification mails may only use part of the budget, the rest stays for resets */
     public static function budgetLeft(string $kind = 'reset'): bool
     {
         $share = $kind === 'verify' ? (float)static::option('verifyShare') : 1.0;
 
         foreach (['hour', 'day', 'month'] as $window) {
-            $limit = $window === 'month' ? static::limit($window) : (int)floor(static::limit($window) * $share);
+            $limit = (int)floor(static::limit($window) * $share);
 
             if (static::sent($window) >= $limit) {
                 return false;

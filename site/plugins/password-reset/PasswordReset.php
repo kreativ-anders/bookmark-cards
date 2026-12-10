@@ -43,8 +43,23 @@ class PasswordReset
             && is_int($timeout) && $timeout >= time();
     }
 
-    /** Forgets the requested code, e.g. to ask for a new one */
+    /** When this browser may ask for a new code, null if it may now */
+    public static function nextCodeAt(): ?int
+    {
+        $email = kirby()->session()->get('kirby.challenge.email');
+
+        return is_string($email) ? MailGuard::nextAllowed('reset', $email) : null;
+    }
+
+    /** Forgets the requested code to ask for a new one; a code that still works is kept while no new one may be sent */
     public static function restart(): void
+    {
+        if (static::pending() === false || static::nextCodeAt() === null) {
+            static::clear();
+        }
+    }
+
+    protected static function clear(): void
     {
         kirby()->auth()->challenges()->clear(kirby()->session());
     }
@@ -63,7 +78,7 @@ class PasswordReset
 
         // Kirby answers wrong and expired codes alike
         if (static::pending() === false) {
-            static::restart();
+            static::clear();
             return 'expired';
         }
 

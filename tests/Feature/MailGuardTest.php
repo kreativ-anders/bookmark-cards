@@ -138,3 +138,47 @@ describe('every mail', function () {
             ->and(MailGuard::pausedSince())->not->toBeNull();
     });
 });
+
+it('tells when an address may get the next mail', function () {
+    expect(MailGuard::nextAllowed('reset', 'jane@kreativ-anders.de'))->toBeNull();
+
+    MailGuard::check('reset', 'jane@kreativ-anders.de');
+
+    expect(MailGuard::nextAllowed('reset', 'JANE@kreativ-anders.de'))->toBeGreaterThan(time() + 3500)
+        ->and(MailGuard::nextAllowed('verify', 'jane@kreativ-anders.de'))->toBeNull();
+});
+
+it('gives up on a hanging mail server after 10 seconds', function () {
+    kirby()->email([
+        'from'       => 'noreply@bookmark.cards',
+        'to'         => 'jane@kreativ-anders.de',
+        'subject'    => 'Test',
+        'body'       => 'Hello',
+        'beforeSend' => function ($mailer) {
+            $mailer->Priority = 1; // an existing callback keeps working
+
+            return $mailer;
+        },
+    ]);
+
+    $mail   = Kirby\Email\Email::$emails[0];
+    $mailer = $mail->beforeSend()->call($mail, new PHPMailer\PHPMailer\PHPMailer());
+
+    expect($mailer->Timeout)->toBe(10)
+        ->and($mailer->Priority)->toBe(1);
+});
+
+it('keeps half of the monthly budget for resets', function () {
+    $this->kirby = $this->kirby->clone(['options' => [
+        'kreativ-anders.mail-guard.perHour'  => 1000,
+        'kreativ-anders.mail-guard.perDay'   => 1000,
+        'kreativ-anders.mail-guard.perMonth' => 10,
+    ]]);
+
+    for ($i = 0; $i < 5; $i++) {
+        MailGuard::record();
+    }
+
+    expect(MailGuard::budgetLeft('verify'))->toBeFalse()
+        ->and(MailGuard::budgetLeft('reset'))->toBeTrue();
+});

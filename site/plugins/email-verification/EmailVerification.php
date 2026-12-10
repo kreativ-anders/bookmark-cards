@@ -73,7 +73,8 @@ class EmailVerification
     /** Checks a link; a second click on a valid link stays harmless */
     public static function verify(string $userId, string $token): bool
     {
-        $user = kirby()->users()->find($userId);
+        // by id only: find() also takes an email address, which would tell anyone whether it has an account
+        $user = kirby()->users()->get($userId);
 
         if ($user === null) {
             return false;

@@ -88,13 +88,6 @@ it('stays pending until done', function () {
     expect(PasswordReset::pending())->toBeFalse();
 });
 
-it('can start over', function () {
-    PasswordReset::request('jane@kreativ-anders.de');
-    PasswordReset::restart();
-
-    expect(PasswordReset::pending())->toBeFalse();
-});
-
 it('expires the code', function () {
     $this->kirby = $this->kirby->clone(['options' => ['auth.challenge.timeout' => 1]]);
     PasswordReset::request('jane@kreativ-anders.de');
@@ -108,4 +101,27 @@ it('expires the code', function () {
 
 it('answers expired without a pending reset', function () {
     expect(PasswordReset::complete('123 456', 'NewPassword1'))->toBe('expired');
+});
+
+it('keeps a valid code while no new one may be sent', function () {
+    PasswordReset::request('jane@kreativ-anders.de');
+    $code = resetCode();
+
+    expect(PasswordReset::nextCodeAt())->toBeGreaterThan(time());
+
+    PasswordReset::restart();
+
+    expect(PasswordReset::pending())->toBeTrue()
+        ->and(PasswordReset::complete($code, 'NewPassword1'))->toBe('ok');
+});
+
+it('starts over once a new code may be sent', function () {
+    $this->kirby = $this->kirby->clone(['options' => ['kreativ-anders.mail-guard.perAddress' => 0]]);
+    PasswordReset::request('jane@kreativ-anders.de');
+
+    expect(PasswordReset::nextCodeAt())->toBeNull();
+
+    PasswordReset::restart();
+
+    expect(PasswordReset::pending())->toBeFalse();
 });

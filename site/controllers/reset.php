@@ -15,6 +15,13 @@ return function ($kirby) {
   $paused  = false;
   $sent    = 'If an account exists for this address, we sent you a code. It is valid for 10 minutes.';
 
+  // one code per address and hour (mail guard): say honestly when the next one is possible
+  $wait = function (?int $at): string {
+    return $at === null
+      ? 'Please request a new one.'
+      : 'You can request a new code in about ' . max(1, (int)ceil(($at - time()) / 60)) . ' minutes.';
+  };
+
   if (get('restart')) {
     PasswordReset::restart();
     go('reset');
@@ -44,13 +51,16 @@ return function ($kirby) {
           // the earlier code only works in the browser that asked for it
           'address' => PasswordReset::pending()
             ? $success = $sent . ' If you didn\'t get it, check your spam folder.'
-            : $alert['error'] = 'A code for this address was already requested in the last hour. Please use the browser where you asked for it, or try again in an hour.',
+            : $alert['error'] = 'A code for this address was already requested. Please use the browser where you asked for it. ' . $wait(MailGuard::nextAllowed('reset', $email)),
           'ip'      => $alert['error'] = 'Too many requests. Please try again in an hour.',
           'paused'  => $paused = true,
         };
       }
 
     } elseif (get('complete')) {
+
+      // before complete(): an expired code is forgotten together with its address
+      $nextCode = PasswordReset::nextCodeAt();
 
       $status = PasswordReset::complete(
         is_string(get('code')) ? get('code') : '',
@@ -66,7 +76,7 @@ return function ($kirby) {
       $alert['error'] = match ($status) {
         'password' => 'Please enter an eight character password',
         'code'     => 'Invalid or expired code.',
-        'expired'  => 'The code has expired. Please request a new one.',
+        'expired'  => 'The code has expired. ' . $wait($nextCode),
       };
     }
   }
@@ -79,5 +89,6 @@ return function ($kirby) {
     'success' => $success,
     'paused'  => $paused,
     'step'    => PasswordReset::pending() ? 'code' : 'email',
+    'next'    => PasswordReset::pending() ? PasswordReset::nextCodeAt() : null,
   ];
 };

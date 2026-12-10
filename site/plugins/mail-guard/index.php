@@ -49,6 +49,14 @@ Kirby::plugin('kreativ-anders/mail-guard', [
 
             MailGuard::record();
 
+            // a hanging SMTP server must not hold the request for PHPMailer's default 300 s
+            $beforeSend          = $props['beforeSend'] ?? null;
+            $props['beforeSend'] = function ($mailer) use ($beforeSend) {
+                $mailer->Timeout = 10;
+
+                return $beforeSend instanceof Closure ? ($beforeSend->call($this, $mailer) ?? $mailer) : $mailer;
+            };
+
             return new Kirby\Email\PHPMailer($props, $debug);
         },
     ],
