@@ -63,8 +63,10 @@ class MailGuard
             return 'address';
         }
 
-        // the cache expires in whole minutes
-        $cache->set($address, time(), (int)ceil(static::option('perAddress') / 60));
+        // the cache expires in whole minutes (0 would mean forever, so no limit is stored at all)
+        if (($minutes = (int)ceil(static::option('perAddress') / 60)) > 0) {
+            $cache->set($address, time(), $minutes);
+        }
 
         return 'ok';
     }
