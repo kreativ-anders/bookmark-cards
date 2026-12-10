@@ -52,6 +52,26 @@ return [
       }
     ]
   ],
+  // mail via SMTP2GO (bookmark.cards is a verified sender domain there), used for password reset codes
+  'email' => [
+    'transport' => [
+      'type'     => 'smtp',
+      'host'     => 'mail.smtp2go.com',
+      'port'     => 587,
+      'security' => 'tls',
+      'auth'     => true,
+      'username' => 'xxx',
+      'password' => 'xxx',
+    ],
+  ],
+  'auth' => [
+    'challenge' => [
+      'email' => [
+        'from'     => 'noreply@bookmark.cards',
+        'fromName' => 'Bookmark.cards',
+      ],
+    ],
+  ],
   'kreativ-anders.memberkit.secretKey'     => 'sk_test_xxx',
   'kreativ-anders.memberkit.publicKey'     => 'pk_test_xxx',
   'kreativ-anders.memberkit.webhookSecret' => 'whsec_xxx',
