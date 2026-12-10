@@ -68,6 +68,8 @@
   --success-fg: #12501f;
   --error-bg: #fde8ea;
   --error-fg: #8a0f1d;
+  --warn-bg: #fff1d6;
+  --warn-fg: #7a3d00;
   --glow-a: rgba(255, 149, 0, .1);
   --glow-b: rgba(90, 200, 250, .08);
   --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 6px 18px -8px rgba(0, 0, 0, .14);
@@ -113,6 +115,8 @@
     --success-fg: #a6f0b9;
     --error-bg: #3d1216;
     --error-fg: #ffb4ba;
+    --warn-bg: #3a2a0c;
+    --warn-fg: #ffcf80;
     --glow-a: rgba(255, 159, 10, .08);
     --glow-b: rgba(64, 156, 255, .07);
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -10px rgba(0, 0, 0, .7);
@@ -150,6 +154,8 @@
   --success-fg: #a6f0b9;
   --error-bg: #3d1216;
   --error-fg: #ffb4ba;
+  --warn-bg: #3a2a0c;
+  --warn-fg: #ffcf80;
   --glow-a: rgba(255, 159, 10, .08);
   --glow-b: rgba(64, 156, 255, .07);
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -10px rgba(0, 0, 0, .7);
@@ -833,6 +839,82 @@ a[role="button"].danger:hover {
 /* footer links jump to #cancel-contract and #withdraw: keep the heading below the sticky nav */
 .account-page section[id] {
   scroll-margin-top: 6rem;
+}
+
+/* account header: "email · plan" plus the email status badge, wraps on narrow screens */
+.account-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .6rem;
+  color: var(--muted);
+}
+
+.account-meta p {
+  margin: 0;
+}
+
+/* badge and "Verify now" wrap as one unit */
+.account-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  padding: .15em .6em;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.status-badge--ok {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+
+.status-badge--warn {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+
+/* a submit button that reads like a text link (keeps the POST form with CSRF) */
+input[type="submit"].link-button {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--accent-ink);
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+input[type="submit"].link-button:hover {
+  background: none;
+  color: var(--fg);
+}
+
+input[type="submit"].link-button:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+  box-shadow: none;
 }
 
 .account-page label:has(input[type="checkbox"]) {

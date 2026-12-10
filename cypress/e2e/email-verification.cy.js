@@ -12,7 +12,15 @@ describe('Email verification', () => {
     cy.register(email, password);
     cy.visit('/user');
 
-    cy.contains('Not verified').should('be.visible');
+    // a small badge in the header next to the plan, with a link-styled button
+    cy.get('main article > header .status-badge').should('contain', 'Not verified');
+    cy.get('main article > header input[name="verify"]').should('have.value', 'Verify now');
+    cy.get('main section input[name="verify"]').should('not.exist');
+
+    // narrow screens: the header line wraps, the badge stays visible
+    cy.viewport(375, 740);
+    cy.get('main article > header .status-badge').should('be.visible');
+    cy.viewport(1000, 660);
 
     // existing forms are unchanged
     cy.get('input[name="email"]').should('exist');
