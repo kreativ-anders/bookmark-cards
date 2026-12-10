@@ -1,0 +1,5 @@
+Title: Reset password
+
+----
+
+Text: We send you a code by email. With it you set a new password.

@@ -24,6 +24,7 @@
 
     <footer>
       No account yet? <a href="<?= url('register') ?>">Register for free</a>
+      <br>Forgot your password? <a href="<?= url('reset') ?>">Reset it</a>
     </footer>
   </article>
 </main>
