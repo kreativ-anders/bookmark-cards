@@ -87,6 +87,19 @@ class MailGuard
         kirby()->session()->set('mail-guard.form', time());
     }
 
+    /** A mail that is built and validated but neither sent nor collected in Kirby's test mode */
+    public static function unsent(array $props): Kirby\Email\Email
+    {
+        $debug = Kirby\Email\Email::$debug;
+        Kirby\Email\Email::$debug = false;
+
+        try {
+            return new Kirby\Email\PHPMailer($props, true);
+        } finally {
+            Kirby\Email\Email::$debug = $debug;
+        }
+    }
+
     public static function isReserved(string $email): bool
     {
         $domain = Str::lower(trim(Str::after($email, '@')));

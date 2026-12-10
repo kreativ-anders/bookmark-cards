@@ -105,3 +105,36 @@ it('knows reserved domains', function (string $email, bool $reserved) {
     ['a@example.co', false],
     ['a@myexample.com', false],
 ]);
+
+describe('every mail', function () {
+
+    $mail = fn (string $to) => kirby()->email([
+        'from'    => 'noreply@bookmark.cards',
+        'to'      => $to,
+        'subject' => 'Test',
+        'body'    => 'Hello',
+    ]);
+
+    it('sends and counts a normal mail', function () use ($mail) {
+        $mail('jane@kreativ-anders.de');
+
+        expect(Kirby\Email\Email::$emails)->toHaveCount(1)
+            ->and(MailGuard::sentThisMonth())->toBe(1);
+    });
+
+    it('never sends to reserved domains', function () use ($mail) {
+        $mail('jane@example.com');
+
+        expect(Kirby\Email\Email::$emails)->toBeEmpty()
+            ->and(MailGuard::sentThisMonth())->toBe(0);
+    });
+
+    it('stops sending when the budget is used up', function () use ($mail) {
+        $this->kirby = $this->kirby->clone(['options' => ['kreativ-anders.mail-guard.perHour' => 1]]);
+        $mail('jane@kreativ-anders.de');
+        $mail('john@kreativ-anders.de');
+
+        expect(Kirby\Email\Email::$emails)->toHaveCount(1)
+            ->and(MailGuard::pausedSince())->not->toBeNull();
+    });
+});

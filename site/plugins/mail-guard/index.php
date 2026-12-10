@@ -26,4 +26,30 @@ Kirby::plugin('kreativ-anders/mail-guard', [
         'verifyShare' => 0.5,
         'minSeconds'  => 2,
     ],
+    'components' => [
+        // every mail of the site passes here: reserved domains and the site budget can't be bypassed
+        'email' => function (Kirby\Cms\App $kirby, array $props = [], bool $debug = false): Kirby\Email\Email {
+
+            foreach (['to', 'cc', 'bcc'] as $field) {
+                foreach ((array)($props[$field] ?? []) as $key => $value) {
+                    // Kirby passes ['address', …] or ['address' => 'name', …]
+                    if (MailGuard::isReserved(is_string($key) ? $key : (string)$value)) {
+                        return MailGuard::unsent($props);
+                    }
+                }
+            }
+
+            if (MailGuard::budgetLeft() === false) {
+                if (MailGuard::markPaused()) {
+                    error_log('mail-guard: mail budget exhausted, mails are not sent until the next window');
+                }
+
+                return MailGuard::unsent($props);
+            }
+
+            MailGuard::record();
+
+            return new Kirby\Email\PHPMailer($props, $debug);
+        },
+    ],
 ]);
