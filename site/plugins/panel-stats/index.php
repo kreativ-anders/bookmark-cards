@@ -257,6 +257,29 @@ Kirby::plugin('kreativ-anders/panel-stats', [
         'inactiveUsersTheme' => function () {
             return site()->inactiveUsers() > 0 ? 'notice' : 'positive';
         },
+        // email verification (site/plugins/email-verification), information only
+        'verifiedUsers' => function () {
+            return kirby()->users()->filter(fn ($user) => EmailVerification::isVerified($user))->count();
+        },
+        'verifiedUsersInfo' => function () {
+            return panelStatsPercentage(site()->verifiedUsers(), site()->totalUsers()) . ' of all users';
+        },
+        // mail budget (site/plugins/mail-guard): paused means no mail leaves the site until the window ends
+        'mailsThisMonth' => function () {
+            return MailGuard::sentThisMonth() . ' / ' . MailGuard::limit('month');
+        },
+        'mailsInfo' => function () {
+            $since = MailGuard::pausedSince();
+
+            return $since !== null ? 'Paused since ' . date('d.m. H:i', $since) : 'sent this month';
+        },
+        'mailsTheme' => function () {
+            if (MailGuard::pausedSince() !== null || MailGuard::budgetLeft() === false) {
+                return 'negative';
+            }
+
+            return MailGuard::sentThisMonth() > MailGuard::limit('month') * 0.8 ? 'notice' : 'positive';
+        },
         'totalBookmarks' => function () {
             return array_sum(array_map('count', panelStatsBookmarks()));
         },

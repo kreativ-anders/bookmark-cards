@@ -90,6 +90,8 @@ jobs:
           return [
             'auth'          => ['trials' => 1000],
             'registerLimit' => 1000,
+            // all reset and verification requests come from one IP (mails to example.com are never sent)
+            'kreativ-anders.mail-guard.perIp' => 1000,
             'kreativ-anders.memberkit.secretKey'     => 'sk_test_123',
             'kreativ-anders.memberkit.publicKey'     => 'pk_test_123',
             'kreativ-anders.memberkit.webhookSecret' => 'whsec_ci',

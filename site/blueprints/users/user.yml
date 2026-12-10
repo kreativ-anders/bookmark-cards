@@ -12,6 +12,17 @@ tabs:
         type: info
         theme: passive
         text: "User was last modified on {{ user.modified('l, d. M  Y — g:i a') }}"
+      emailVerified:
+        label: Email verified
+        type: toggle
+        text:
+          - Not verified
+          - Verified
+        help: Set by the link in the verification mail or a password reset. Information only, unverified accounts keep every feature.
+      emailVerifyToken:
+        type: hidden
+      emailVerifyExpires:
+        type: hidden
       bookmarks:
         label: Bookmarks
         type: structure

@@ -12,6 +12,7 @@
     </header>
 
     <?php snippet('alert', ['alert' => $alert, 'success' => $success]) ?>
+    <?php snippet('mail-paused', ['paused' => $paused ?? false]) ?>
 
     <section>
       <h3>Email</h3>
@@ -23,6 +24,16 @@
           <input type="submit" name="update" value="Change Email" data-pirsch-event="Update User Email">
         </fieldset>
       </form>
+      <?php if (EmailVerification::isVerified($user)): ?>
+      <p class="email-status"><small>Verified</small></p>
+      <?php else: ?>
+      <form class="email-status" action="<?= $page->url() ?>" method="POST">
+        <input type="hidden" name="csrf" value="<?= csrf() ?>">
+        <?php snippet('honeypot') ?>
+        <p><small>Not verified. Confirm your address with a link by email. Nothing changes for your account until then.</small></p>
+        <input class="outline" type="submit" name="verify" value="Send verification link" data-pirsch-event="Verify Email">
+      </form>
+      <?php endif ?>
     </section>
 
     <section>

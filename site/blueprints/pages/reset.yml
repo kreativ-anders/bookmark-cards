@@ -1,0 +1,7 @@
+title: Reset password
+icon: 🔑
+
+fields:
+  text:
+    label: Intro text
+    type: text

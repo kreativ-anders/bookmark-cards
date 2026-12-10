@@ -7,7 +7,7 @@
       <p><?= $page->text()->escape() ?></p>
     </header>
 
-    <?php snippet('alert', ['alert' => $alert]) ?>
+    <?php snippet('alert', ['alert' => $alert, 'success' => $success ?? null]) ?>
 
     <form action="<?= $page->url() ?>" method="POST">
       <input type="hidden" name="csrf" value="<?= csrf() ?>">
@@ -24,6 +24,7 @@
 
     <footer>
       No account yet? <a href="<?= url('register') ?>">Register for free</a>
+      <br>Forgot your password? <a href="<?= url('reset') ?>">Reset it</a>
     </footer>
   </article>
 </main>

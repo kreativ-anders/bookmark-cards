@@ -52,6 +52,26 @@ return [
       }
     ]
   ],
+  // mail via Brevo (bookmark.cards is an authenticated domain there): password reset codes and verification links
+  'email' => [
+    'transport' => [
+      'type'     => 'smtp',
+      'host'     => 'smtp-relay.brevo.com',
+      'port'     => 587,
+      'security' => 'tls',
+      'auth'     => true,
+      'username' => 'xxx',
+      'password' => 'xxx',
+    ],
+  ],
+  'auth' => [
+    'challenge' => [
+      'email' => [
+        'from'     => 'noreply@bookmark.cards',
+        'fromName' => 'Bookmark.cards',
+      ],
+    ],
+  ],
   'kreativ-anders.memberkit.secretKey'     => 'sk_test_xxx',
   'kreativ-anders.memberkit.publicKey'     => 'pk_test_xxx',
   'kreativ-anders.memberkit.webhookSecret' => 'whsec_xxx',

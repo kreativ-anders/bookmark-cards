@@ -97,6 +97,21 @@ return function ($kirby, $page) {
       }
     }
 
+  } elseif($kirby->request()->is('post') && get('verify')) {
+
+    // information only: the link confirms the address, unverified accounts keep every feature
+    $status = MailGuard::isBot() ? 'ok' : EmailVerification::send($kirby->user());
+
+    match ($status) {
+      'ok'       => $session->set('user.success', 'We sent you a link. Please check your inbox.'),
+      'verified' => $session->set('user.success', 'Your email address is already verified.'),
+      'address'  => $session->set('user.success', 'We already sent you a link. Please check your inbox and spam folder.'),
+      'ip'       => $session->set('user.alert', 'Too many requests. Please try again in an hour.'),
+      'paused'   => $session->set('user.paused', true),
+    };
+
+    go($page->url());
+
   } elseif($kirby->request()->is('post') && get('delete')) {
 
     try {
@@ -137,10 +152,14 @@ return function ($kirby, $page) {
     unset($data['password']);
   }
 
+  // time trap of the verification form
+  MailGuard::stampForm();
+
   return [
     'error'   => $error,
-    'alert'   => $alert,
+    'alert'   => $alert ?? $session->pull('user.alert'),
     'data'    => $data ?? false,
-    'success' => $session->pull('user.success')
+    'success' => $session->pull('user.success'),
+    'paused'  => $session->pull('user.paused', false)
   ];
 };

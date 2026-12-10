@@ -14,6 +14,9 @@ The plugin adds the following site methods that can be used in panel blueprints:
 - `site.freeUsersPercentage()` - Returns the percentage of free users
 - `site.inactiveUsers()` / `inactiveUsersInfo()` / `inactiveUsersTheme()` - Inactive free accounts, same rules as the "Inactive accounts" dialog (`site/plugins/account-cleanup`); the tile opens that dialog
 
+- `site.verifiedUsers()` / `verifiedUsersInfo()` - Users with a confirmed email address (`site/plugins/email-verification`)
+- `site.mailsThisMonth()` / `mailsInfo()` / `mailsTheme()` - Mails sent this month against the budget of `site/plugins/mail-guard`; negative with "Paused since …" when the budget is used up
+
 ### Bookmark Statistics
 - `site.totalBookmarks()` - Returns the total number of bookmarks across all users
 - `site.totalTags()` - Returns the count of unique tags (case-insensitive) across all bookmarks

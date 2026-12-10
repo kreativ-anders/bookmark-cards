@@ -33,6 +33,13 @@ uses()
     ->beforeEach(function () {
         $this->tmp = sys_get_temp_dir() . '/bookmark-cards-tests/' . uniqid('', true);
 
+        // mails are collected in Email::$emails, never sent (config.php has an SMTP transport)
+        Kirby\Email\Email::$debug  = true;
+        Kirby\Email\Email::$emails = [];
+
+        // a visitor IP for the per-IP mail limits (TEST-NET-3, RFC 5737)
+        $_SERVER['REMOTE_ADDR'] = '203.0.113.10';
+
         $this->stripe = new FakeStripeClient();
         ApiRequestor::setHttpClient($this->stripe);
 
