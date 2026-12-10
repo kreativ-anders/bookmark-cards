@@ -7,7 +7,7 @@
       <p><?= $page->text()->escape() ?></p>
     </header>
 
-    <?php snippet('alert', ['alert' => $alert]) ?>
+    <?php snippet('alert', ['alert' => $alert, 'success' => $success ?? null]) ?>
 
     <form action="<?= $page->url() ?>" method="POST">
       <input type="hidden" name="csrf" value="<?= csrf() ?>">

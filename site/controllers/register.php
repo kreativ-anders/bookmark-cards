@@ -94,6 +94,15 @@ return function ($kirby) {
             go('login');
           }
 
+          // verification link (information only); verification mails get part of the budget, resets keep the rest
+          if (MailGuard::budgetLeft('verify')) {
+            try {
+              EmailVerification::send($user);
+            } catch (Throwable $e) {
+              error_log('register: could not send the verification link: ' . $e->getMessage());
+            }
+          }
+
           Analytics::track('Registration Completed');
           go('/#welcome');
         }

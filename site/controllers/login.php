@@ -9,6 +9,11 @@ return function ($kirby) {
   $error = null;
   $alert = null;
 
+  // message from the verification link (site/plugins/email-verification)
+  $flash   = $kirby->session()->pull('login.alert', []);
+  $alert   = isset($flash['error']) ? ['error' => $flash['error']] : null;
+  $success = $flash['success'] ?? null;
+
   if ($kirby->request()->is('POST') && get('login')) {
 
     if (csrf(get('csrf')) === true) {
@@ -91,6 +96,7 @@ return function ($kirby) {
   return [
     'error'   => $error,
     'alert'   => $alert,
+    'success' => $success,
     'data'    => $data ?? false
   ];
 };
