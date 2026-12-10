@@ -8,7 +8,7 @@ Text:
 
 ### What we store
 
-Your email address, your password (encrypted) and your bookmarks. We need them to run your account (Art. 6(1)(b) GDPR).
+Your email address, your password (encrypted) and your bookmarks. We also note whether you confirmed your email address; while a confirmation link is open, we keep an unreadable fingerprint of it for 24 hours. We need this to run your account (Art. 6(1)(b) GDPR).
 
 ### Delete it yourself
 
@@ -28,7 +28,7 @@ Your email address is shared with Stripe (Stripe Payments Europe, Ltd., Dublin, 
 
 ### Emails through Brevo
 
-When you reset your password or confirm your email address, we send you an email with a code or a link through Brevo (Sendinblue SAS, Paris, France). Brevo receives your email address and the content of that email and processes them in the EU. More: (link: https://www.brevo.com/legal/privacypolicy/ text: privacy at Brevo target: _blank) (Art. 6(1)(b) GDPR).
+When you reset your password or confirm your email address, we send you an email with a code or a link through Brevo (Sendinblue SAS, Paris, France). Brevo receives your email address and the content of that email and processes them in the EU. To stop abuse of these emails, we keep unreadable fingerprints (hashes) of your IP address and email address for up to one hour and only count the emails sent per month (Art. 6(1)(f) GDPR). More: (link: https://www.brevo.com/legal/privacypolicy/ text: privacy at Brevo target: _blank) (Art. 6(1)(b) GDPR).
 
 ### On your device
 
