@@ -26,6 +26,10 @@ If you cancel or withdraw by email, we keep that email and reply to confirm it. 
 
 Your email address is shared with Stripe (Stripe Payments Europe, Ltd., Dublin, Ireland) so Premium can be paid. Payment details go to Stripe only and never reach us. (link: https://stripe.com/privacy text: Stripe's privacy policy target: _blank) applies (Art. 6(1)(b) GDPR).
 
+### Emails through SMTP2GO
+
+When you reset your password or confirm your email address, we send you an email with a code or a link through SMTP2GO (SMTP2GO Ltd., Christchurch, New Zealand). SMTP2GO receives your email address and the content of that email. New Zealand has an EU adequacy decision. More: (link: https://www.smtp2go.com/privacy/ text: privacy at SMTP2GO target: _blank) (Art. 6(1)(b) GDPR).
+
 ### On your device
 
 Only cookies needed to keep you logged in. For offline use, your browser keeps a copy of your bookmarks.

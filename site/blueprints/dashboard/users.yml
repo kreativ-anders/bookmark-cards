@@ -36,6 +36,15 @@ columns:
             theme: "{{ site.inactiveUsersTheme }}"
             # same dialog as the "Inactive accounts" button
             dialog: inactive-accounts
+          - label: Verified Users
+            value: "{{ site.verifiedUsers }}"
+            info: "{{ site.verifiedUsersInfo }}"
+            icon: check
+          - label: Emails
+            value: "{{ site.mailsThisMonth }}"
+            info: "{{ site.mailsInfo }}"
+            icon: email
+            theme: "{{ site.mailsTheme }}"
   usersLeft:
     width: 1/2
     fields:

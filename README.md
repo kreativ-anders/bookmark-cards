@@ -36,7 +36,9 @@ Production settings go into the git-ignored `site/config/config.<domain>.php` on
 'cookie'  => ['key'  => '…'],
 ```
 
-The cancellation and withdrawal buttons on `/cancel` are mailto links with a prepared subject and text (`site/plugins/contract-requests`), sent to `bookmark.cards.cancel@kreativ-anders.de` (option `kreativ-anders.contract-requests.to`). The address is masked in the HTML and only turned into a link by `assets/js/main.js` when the button is used. The server sends no mail.
+The cancellation and withdrawal buttons on `/cancel` are mailto links with a prepared subject and text (`site/plugins/contract-requests`), sent to `bookmark.cards.cancel@kreativ-anders.de` (option `kreativ-anders.contract-requests.to`). The address is masked in the HTML and only turned into a link by `assets/js/main.js` when the button is used. The server sends no mail for these.
+
+Password reset (`/reset`, `site/plugins/password-reset`) and email verification (`/verify`, `site/plugins/email-verification`) do send mail. `config.<host>.php` needs an SMTP transport (`email.transport`) and a sender on a verified domain (`auth.challenge.email.from`, `auth.challenge.email.fromName`). Every mail passes `site/plugins/mail-guard`: limits per IP, per address and a budget for the whole site (options `kreativ-anders.mail-guard.*`, defaults in its `index.php`). Mail to reserved test domains like `example.com` is never sent. When the budget is used up, the Panel shows it under Users › Statistics.
 
 Changing `cookie.key` invalidates existing login cookies once. The Panel runs without the Vue template compiler (`panel.vue.compiler => false`), so Panel plugins must ship precompiled.
 
