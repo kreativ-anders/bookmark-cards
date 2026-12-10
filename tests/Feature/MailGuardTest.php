@@ -182,3 +182,17 @@ it('keeps half of the monthly budget for resets', function () {
     expect(MailGuard::budgetLeft('verify'))->toBeFalse()
         ->and(MailGuard::budgetLeft('reset'))->toBeTrue();
 });
+
+it('names the sender domain in the message id, not the machine', function () {
+    kirby()->email([
+        'from'    => 'noreply@bookmark.cards',
+        'to'      => 'jane@kreativ-anders.de',
+        'subject' => 'Test',
+        'body'    => 'Hello',
+    ]);
+
+    $mail   = Kirby\Email\Email::$emails[0];
+    $mailer = $mail->beforeSend()->call($mail, new PHPMailer\PHPMailer\PHPMailer());
+
+    expect($mailer->Hostname)->toBe('bookmark.cards');
+});

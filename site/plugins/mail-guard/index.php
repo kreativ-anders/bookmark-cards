@@ -49,10 +49,17 @@ Kirby::plugin('kreativ-anders/mail-guard', [
 
             MailGuard::record();
 
-            // a hanging SMTP server must not hold the request for PHPMailer's default 300 s
             $beforeSend          = $props['beforeSend'] ?? null;
-            $props['beforeSend'] = function ($mailer) use ($beforeSend) {
+            $domain              = Kirby\Toolkit\Str::after((string)($props['from'] ?? ''), '@');
+            $props['beforeSend'] = function ($mailer) use ($beforeSend, $domain) {
+                // a hanging SMTP server must not hold the request for PHPMailer's default 300 s
                 $mailer->Timeout = 10;
+
+                // Message-ID and HELO name the sender domain, not the machine (e.g. bookmark-cards.localhost),
+                // which spam filters rate badly
+                if ($domain !== '') {
+                    $mailer->Hostname = $domain;
+                }
 
                 return $beforeSend instanceof Closure ? ($beforeSend->call($this, $mailer) ?? $mailer) : $mailer;
             };
