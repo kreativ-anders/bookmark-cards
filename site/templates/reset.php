@@ -13,6 +13,10 @@
     <?php if ($step === 'code'): ?>
     <form action="<?= $page->url() ?>" method="POST">
       <input type="hidden" name="csrf" value="<?= csrf() ?>">
+      <label for="reset-email">
+        Email
+        <input type="email" id="reset-email" name="email" value="<?= esc($email, 'attr') ?>" autocomplete="username" readonly>
+      </label>
       <label for="code">
         Code from the email
         <input type="text" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="123 456" required autofocus>
