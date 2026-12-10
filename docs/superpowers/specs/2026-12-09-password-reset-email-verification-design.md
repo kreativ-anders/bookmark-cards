@@ -1,6 +1,6 @@
 # Password reset, email verification and mail budget
 
-Date: 2026-12-09 · Status: approved by the operator
+Date: 2026-12-09 · Status: approved by the operator · 2026-12-10: mail provider switched from SMTP2GO to Brevo (EU)
 
 ## Why
 

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Protects the mail budget (SMTP2GO): per IP, per address and for the whole site.
+ * Protects the mail budget (Brevo free plan): per IP, per address and for the whole site.
  *
  * Options (config.<host>.php), defaults below:
  * - kreativ-anders.mail-guard.perIp        mail requests per IP and hour (reset + verify)

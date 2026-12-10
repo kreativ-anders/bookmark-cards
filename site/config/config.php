@@ -52,11 +52,11 @@ return [
       }
     ]
   ],
-  // mail via SMTP2GO (bookmark.cards is a verified sender domain there), used for password reset codes
+  // mail via Brevo (bookmark.cards is an authenticated domain there): password reset codes and verification links
   'email' => [
     'transport' => [
       'type'     => 'smtp',
-      'host'     => 'mail.smtp2go.com',
+      'host'     => 'smtp-relay.brevo.com',
       'port'     => 587,
       'security' => 'tls',
       'auth'     => true,
