@@ -18,5 +18,8 @@
         "logos:dark": "node dark-logos.mjs",
         "cy:open": "cypress open",
         "cy:test": "cypress run --browser chrome"
+    },
+    "overrides": {
+        "css-what": "^8.1.0"
     }
 }
