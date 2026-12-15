@@ -1,6 +1,6 @@
-# Bookmarks.cards
+# Bookmark.cards
 
-Bookmark.cards is a bookmark collection tool in its simplest form.
+Bookmark.cards is a free, privacy-friendly bookmark manager. Each link is saved as a card, and if the title names a known brand, the card shows its logo on a soft brand color. Tags, instant search, JSON and CSV export, offline use, light and dark mode, and no tracking cookies.
 
 Built with [Kirby CMS](https://getkirby.com) 6, a small custom stylesheet (no CSS framework) and Stripe (via the local `memberkit` plugin).
 
