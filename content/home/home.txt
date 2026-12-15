@@ -2,7 +2,7 @@ Title: Bookmarks
 
 ----
 
-Premium: Upgrade to **Premium** with **unlimited bookmarks**, **no distractions** (_like this banner_), and **support** the App — Please. ❤️
+Premium: Go **Premium** for **unlimited bookmarks**, **no banners** (_like this one_) and to **support** the app. Thank you. ❤️
 
 ----
 
@@ -16,6 +16,7 @@ Bookmarks:
   title: Stripe
   link: https://stripe.com
   tags: Payment
+  tint: 104 92 252
 - 
   title: GitHub
   link: https://github.com/kreativ-anders/bookmark-cards
