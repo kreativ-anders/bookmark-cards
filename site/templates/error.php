@@ -12,7 +12,7 @@
     <span>?</span>
   </div>
 
-  <p class="eyebrow">Error 404 · <?= $page->title()->escape() ?></p>
+  <p class="eyebrow">Error 404: <?= $page->title()->escape() ?></p>
   <h1><?= $page->intro()->escape() ?> <em class="accent">lost</em>.</h1>
   <?= $page->text()->kt() ?>
 
@@ -21,7 +21,7 @@
       <a href="<?= url() ?>" role="button">Back to your bookmarks</a>
     <?php else: ?>
       <a href="<?= url() ?>" role="button">Go to the homepage</a>
-      <a href="<?= url('login') ?>" role="button" class="outline">Login</a>
+      <a href="<?= url('login') ?>" role="button" class="outline">Log in</a>
     <?php endif ?>
   </div>
 </main>

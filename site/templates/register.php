@@ -3,7 +3,7 @@
 <main class="container account-page">
   <article>
     <header>
-      <h2>Register</h2>
+      <h1>Register</h1>
       <p><?= $page->text()->escape() ?></p>
     </header>
 
@@ -28,11 +28,11 @@
       <div aria-hidden="true" style="position: absolute; left: -10000px;">
         <label for="bc_hp">Leave this field empty <input type="text" id="bc_hp" name="bc_hp" tabindex="-1" autocomplete="off"></label>
       </div>
-      <input type="submit" name="register" value="Register" data-pirsch-event="Register">
+      <input type="submit" name="register" value="Create free account" data-pirsch-event="Register">
     </form>
 
     <footer>
-      Already registered? <a href="<?= url('login') ?>">Login</a>
+      Already registered? <a href="<?= url('login') ?>">Log in</a>
     </footer>
   </article>
 </main>

@@ -2,4 +2,4 @@ Title: Login
 
 ----
 
-Text: Lets get logged in!
+Text: Welcome back.
