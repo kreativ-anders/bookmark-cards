@@ -1,8 +1,8 @@
 {
-    "background_color": "#ffffff",
+    "background_color": "#f4f5f4",
     "dir": "ltr",
     "display": "standalone",
-    "name": "Bookmarks",
+    "name": "Bookmark.cards",
     "description": "Organize and store links privately with tags and fast search. Lightweight bookmark manager built for privacy and offline use.",
     "lang": "en-US",
     "categories": ["productivity", "utilities"],
@@ -11,7 +11,7 @@
     "scope": "/",
     "short_name": "Bookmarks",
     "start_url": "/",
-    "theme_color": "#ffffff",
+    "theme_color": "#f4f5f4",
     "icons": [{
             "src": "assets/images/windows10/SmallTile.scale-100.png",
             "sizes": "71x71"

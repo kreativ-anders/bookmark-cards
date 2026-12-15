@@ -39,6 +39,7 @@ $data = [
       'name'  => 'kreativ-anders',
       'url'   => 'https://kreativ-anders.de/',
       'logo'  => $site->url() . '/assets/images/kreativ-anders.svg',
+      'sameAs' => ['https://github.com/kreativ-anders'],
     ],
     [
       '@type'      => 'WebSite',
@@ -53,7 +54,7 @@ $data = [
       '@id'                 => $url . '#app',
       'name'                => 'Bookmark.cards',
       'url'                 => $url,
-      'description'         => 'Free, privacy-friendly bookmark manager. Save links as visual cards, organize them with tags, search instantly and export to JSON or CSV.',
+      'description'         => 'Free, private bookmark manager. Each link becomes a card with the brand\'s logo and color, plus tags, instant search, offline use and JSON or CSV export.',
       'applicationCategory' => 'ProductivityApplication',
       'operatingSystem'     => 'Any (web browser)',
       'browserRequirements' => 'Requires JavaScript and a modern web browser',

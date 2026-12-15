@@ -1,22 +1,28 @@
 <?php
 
-// only the landing page is indexable, app and account pages send noindex (header.php)
+// indexable: landing page, privacy and terms; app and account pages send noindex (header.php)
 Kirby::plugin('kreativ-anders/seo', [
     'routes' => [
         [
             'pattern' => 'sitemap.xml',
             'action'  => function () {
                 $site = site();
-                $home = $site->homePage();
                 // content only: file times of templates change with every deploy
-                $lastmod = max($home->modified(), $site->modified());
+                $urls = [$site->url() . '/' => max($site->homePage()->modified(), $site->modified())];
+                foreach (['privacy', 'terms'] as $id) {
+                    if ($legal = page($id)) {
+                        $urls[$legal->url()] = $legal->modified();
+                    }
+                }
 
                 $xml  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
                 $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-                $xml .= '  <url>' . "\n";
-                $xml .= '    <loc>' . Xml::encode($site->url() . '/') . '</loc>' . "\n";
-                $xml .= '    <lastmod>' . date('c', $lastmod) . '</lastmod>' . "\n";
-                $xml .= '  </url>' . "\n";
+                foreach ($urls as $loc => $lastmod) {
+                    $xml .= '  <url>' . "\n";
+                    $xml .= '    <loc>' . Xml::encode($loc) . '</loc>' . "\n";
+                    $xml .= '    <lastmod>' . date('c', $lastmod) . '</lastmod>' . "\n";
+                    $xml .= '  </url>' . "\n";
+                }
                 $xml .= '</urlset>' . "\n";
 
                 return new Kirby\Cms\Response($xml, 'application/xml');

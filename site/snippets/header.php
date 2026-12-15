@@ -26,16 +26,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
 
   <?php
-    // only the landing page is indexable
+    // indexable: the landing page plus privacy and terms (the facts behind the privacy promise)
     $isHome      = $page->isHomePage();
-    $indexable   = $isHome && !$kirby->user();
+    $indexable   = !$kirby->user() && ($isHome || in_array($page->id(), ['privacy', 'terms'], true));
     $siteName    = 'Bookmark.cards';
     $seoTitle    = $isHome
       ? 'Bookmark Manager: Save Links as Cards | Bookmark.cards'
       : $page->title()->escape() . ' | Bookmark.cards';
     $seoDesc     = $page->description()->isNotEmpty()
       ? $page->description()->escape()
-      : 'Free, privacy-friendly bookmark manager. Save links as visual cards, organize them with tags, search instantly and export to JSON or CSV anytime.';
+      : 'Free, private bookmark manager. Each link becomes a card with the brand\'s logo and color, plus tags, instant search, offline use and JSON or CSV export.';
     $canonical   = $isHome ? $site->url() . '/' : $page->url();
     $ogImage     = $site->url() . '/assets/images/og-image.png';
   ?>
@@ -53,13 +53,13 @@
   <meta property="og:image" content="<?= esc($ogImage) ?>">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Bookmark.cards logo and branded bookmark cards">
+  <meta property="og:image:alt" content="Bookmark.cards logo with the line Every link, a card, next to bookmark cards for GitHub, Stripe and Bookmark.cards">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- stored color theme, applied before the CSS to avoid a flash -->
   <script>try{var t=localStorage.getItem('bookmark.cards.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f5f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f0f" media="(prefers-color-scheme: dark)">
 
   <link rel="preconnect" href="https://api.pirsch.io">
 
@@ -68,6 +68,7 @@
   ?>
   <?php if ($user = $kirby->user()): ?>
   <link rel="manifest" href="manifest.json">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="Bookmark.cards for language models">
   <script src="<?= $asset('offline-cache.min.js') ?>"></script>
   <?php
     $offlineFiles = [
@@ -177,10 +178,10 @@
         <?php endif ?>
         <li><?php snippet('theme-toggle') ?></li>
         <li>
-          <a id="login" href="<?= url('login') ?>" role="button" class="contrast outline" data-pirsch-event="Open Login Modal">Login</a>
+          <a id="login" href="<?= url('login') ?>" role="button" class="contrast outline" data-pirsch-event="Open Login Modal">Log in</a>
         </li>
         <li>
-          <a id="register" href="<?= url('register') ?>" role="button" data-pirsch-event="Open Register Modal" data-pirsch-meta-source="Header">Register</a>
+          <a id="register" href="<?= url('register') ?>" role="button" data-pirsch-event="Open Register Modal" data-pirsch-meta-source="Header">Start free</a>
         </li>
         <?php endif; ?>
 
