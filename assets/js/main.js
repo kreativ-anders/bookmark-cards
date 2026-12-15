@@ -266,40 +266,52 @@ function generateBackgroundColors() {
 })();
 
 /**
- * Color theme toggle (system -> light -> dark), stored per device.
+ * Color theme toggle: light <-> dark. Without a stored choice the page follows the system setting
+ * (prefers-color-scheme); a click stores the other theme per device. Picking the theme the system
+ * already uses drops the stored choice again, so the page keeps following the system.
  * header.php applies the stored theme before the CSS loads.
  */
 (function () {
   const KEY = 'bookmark.cards.theme';
-  const MODES = ['system', 'light', 'dark'];
   const COLORS = { light: '#f5f5f7', dark: '#101012' };
+  const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function system() {
+    return media && media.matches ? 'dark' : 'light';
+  }
 
   function stored() {
     try {
       const t = localStorage.getItem(KEY);
-      return MODES.indexOf(t) > -1 ? t : 'system';
-    } catch (e) { return 'system'; }
+      return t === 'light' || t === 'dark' ? t : null;
+    } catch (e) { return null; }
   }
 
-  function apply(mode, button) {
-    const root = document.documentElement;
-    if (mode === 'system') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme', mode);
+  function current() {
+    return stored() || system();
+  }
 
-    // browser UI color follows an explicit choice, otherwise the media queries
+  function apply(button) {
+    const choice = stored();
+    const mode = choice || system();
+    const root = document.documentElement;
+    if (choice) root.setAttribute('data-theme', choice);
+    else root.removeAttribute('data-theme');
+
+    // browser UI color follows a stored choice, otherwise the media queries
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
       if (!meta.dataset.media) meta.dataset.media = meta.getAttribute('media') || '';
-      if (mode === 'system') {
+      if (choice) {
+        meta.removeAttribute('media');
+        meta.setAttribute('content', COLORS[choice]);
+      } else {
         meta.setAttribute('media', meta.dataset.media);
         meta.setAttribute('content', meta.dataset.media.indexOf('dark') > -1 ? COLORS.dark : COLORS.light);
-      } else {
-        meta.removeAttribute('media');
-        meta.setAttribute('content', COLORS[mode]);
       }
     });
 
     if (button) {
-      const next = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+      const next = mode === 'dark' ? 'light' : 'dark';
       const label = 'Color theme: ' + mode + ' (switch to ' + next + ')';
       button.dataset.themeMode = mode;
       button.setAttribute('aria-label', label);
@@ -309,20 +321,25 @@ function generateBackgroundColors() {
 
   function init() {
     const button = document.getElementById('theme-toggle');
-    let current = stored();
-    apply(current, button);
+    apply(button);
     if (!button || button.dataset.wired) return;
     button.dataset.wired = '1';
     button.hidden = false;
     button.addEventListener('click', function () {
-      current = MODES[(MODES.indexOf(current) + 1) % MODES.length];
+      const next = current() === 'dark' ? 'light' : 'dark';
       try {
-        if (current === 'system') localStorage.removeItem(KEY);
-        else localStorage.setItem(KEY, current);
+        if (next === system()) localStorage.removeItem(KEY);
+        else localStorage.setItem(KEY, next);
       } catch (e) {}
-      apply(current, button);
-      trackEvent('Change Theme', { theme: current });
+      apply(button);
+      trackEvent('Change Theme', { theme: next });
     });
+    // system setting changes while the page is open: the icon follows when no choice is stored
+    if (media) {
+      const onChange = function () { apply(button); };
+      if (media.addEventListener) media.addEventListener('change', onChange);
+      else if (media.addListener) media.addListener(onChange);
+    }
   }
 
   onReady(init);

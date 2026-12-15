@@ -494,7 +494,6 @@ li.nav-anchor {
   display: none;
 }
 
-#theme-toggle[data-theme-mode="system"] .i-system,
 #theme-toggle[data-theme-mode="light"] .i-light,
 #theme-toggle[data-theme-mode="dark"] .i-dark {
   display: block;
