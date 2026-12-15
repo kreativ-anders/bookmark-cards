@@ -90,6 +90,15 @@ CI (`.github/workflows/ci.yml`) runs on every pull request, including Dependabot
 
 In VS Code's integrated terminal run `env -u ELECTRON_RUN_AS_NODE npm run cy:test` (VS Code sets `ELECTRON_RUN_AS_NODE=1`, which prevents Cypress from starting). Kirby blocks an IP after 10 failed logins per hour — when running the suite often, raise `'auth' => ['trials' => 100]` in your local config.
 
+## License
+
+Bookmark.cards is source available under the [Functional Source License, Version 1.1, MIT Future License](LICENSE.md) (FSL-1.1-MIT). You may read, self-host for your own use, change and contribute to the code. Offering it as a competing commercial service is not permitted. Each version becomes MIT licensed two years after it is released.
+
+Not covered by this license:
+
+- Kirby CMS has its own license, see [getkirby.com/license](https://getkirby.com/license).
+- The brand logos in `assets/brand-names` are trademarks of their respective owners and are shown for illustration only.
+
 ## Support
 
 In case you like Bookmark.cards or host it yourself consider supporting kreativ-anders by donating via [PayPal](https://paypal.me/kreativanders) or becoming a **GitHub Sponsor**.
