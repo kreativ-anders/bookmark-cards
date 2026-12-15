@@ -2,9 +2,13 @@ Title: Terms
 
 ----
 
+Description: The short terms for Bookmark.cards: the free plan, Premium and its billing, cancellation and account deletion.
+
+----
+
 Text:
 
-## Short and simple.
+# Short and simple.
 
 ### Free
 

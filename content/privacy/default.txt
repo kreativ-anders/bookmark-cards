@@ -2,13 +2,17 @@ Title: Privacy
 
 ----
 
+Description: What Bookmark.cards stores, who processes it and how to delete it: no ads, no tracking cookies, hosting in Germany, payments through Stripe.
+
+----
+
 Text:
 
-## Your bookmarks are yours. No ads, no tracking cookies.
+# Your bookmarks are yours. No ads, no tracking cookies.
 
 ### What we store
 
-Your email address, your password (encrypted) and your bookmarks. We also note whether you confirmed your email address; while a confirmation link is open, we keep an unreadable fingerprint of it for 24 hours. We need this to run your account (Art. 6(1)(b) GDPR).
+Your email address, your password (stored only as a secure hash) and your bookmarks. We also note whether you confirmed your email address; while a confirmation link is open, we keep an unreadable fingerprint of it for 24 hours. We need this to run your account (Art. 6(1)(b) GDPR).
 
 ### Delete it yourself
 
