@@ -31,12 +31,12 @@ Kirby::plugin('kreativ-anders/seo', [
         [
             'pattern' => 'robots.txt',
             'action'  => function () {
+                // no panel slug here: it would reveal the admin login, and the panel sends noindex, nofollow itself
                 $lines = [
                     'User-agent: *',
                     'Allow: /',
                     'Disallow: /user',
                     'Disallow: /logout',
-                    'Disallow: /' . option('panel.slug', 'panel'),
                     'Disallow: /api',
                     '',
                     'Sitemap: ' . site()->url() . '/sitemap.xml',
