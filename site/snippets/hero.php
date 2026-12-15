@@ -7,7 +7,7 @@
       <a role="button" class="primary" href="<?= url('register') ?>" data-pirsch-event="Open Register Modal" data-pirsch-meta-source="Hero">Start free</a>
       <a role="button" class="secondary outline" href="#features" data-pirsch-event="See Features">See features</a>
     </div>
-    <p class="hero-trust"><small>Free to start. Hosted in Germany, and the code is open on GitHub.</small></p>
+    <p class="hero-trust"><small>Free to start. Hosted in Germany, and the code is public on GitHub.</small></p>
   </div>
 
   <div class="hero-fan" aria-hidden="true">

@@ -20,7 +20,7 @@ Bookmarks:
 - 
   title: GitHub
   link: https://github.com/kreativ-anders/bookmark-cards
-  tags: Open Source
+  tags: Source Code
 
 -
   title: Pirsch

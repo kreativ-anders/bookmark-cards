@@ -15,7 +15,7 @@
     </article>
     <article>
       <header>
-    <h3>Open source</h3>
+    <h3>Open code</h3>
       </header>
   <p>The app and the logo collection are public on GitHub.</p>
     </article>

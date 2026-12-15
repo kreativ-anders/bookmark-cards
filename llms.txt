@@ -1,6 +1,6 @@
 # Bookmark.cards
 
-> Bookmark.cards is a free, private bookmark manager at https://bookmark.cards. Each saved link becomes a card. When the title or link names a known brand, the card shows that brand's logo and color; links without a known brand get a plain title card. It is made by kreativ-anders, a one-person studio in Germany. The code is open source (MIT) on GitHub.
+> Bookmark.cards is a free, private bookmark manager at https://bookmark.cards. Each saved link becomes a card. When the title or link names a known brand, the card shows that brand's logo and color; links without a known brand get a plain title card. It is made by kreativ-anders, a one-person studio in Germany. The code is public on GitHub under the Functional Source License (FSL-1.1-MIT): free to read, self-host and change, with each version becoming MIT two years after its release.
 
 ## For users
 
