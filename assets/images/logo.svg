@@ -1,13 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Bookmark.cards brand mark "Board": three card tiles + bookmark ribbon -->
+  <!-- Bookmark.cards brand mark "Fan": three cards at ±8°, back card petrol, middle card tinted, front card with header strip. Geometry shared with favicon.svg, site/snippets/logo.php and offline.html -->
   <defs>
-    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffb340"/>
-      <stop offset="1" stop-color="#ff7a00"/>
-    </linearGradient>
+    <mask id="fan-back" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <rect x="10.5" y="9.5" width="41" height="31" rx="7.5" transform="rotate(-2 31 25)" fill="#000"/>
+      <rect x="19" y="22" width="42" height="32" rx="8" transform="rotate(4.8 40 38)" fill="#000"/>
+    </mask>
+    <mask id="fan-mid" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <rect x="19" y="22" width="42" height="32" rx="8" transform="rotate(4.8 40 38)" fill="#000"/>
+    </mask>
   </defs>
-  <rect x="5" y="16" width="25" height="43" rx="7" fill="#1d1d1f"/>
-  <rect x="34" y="16" width="25" height="20" rx="7" fill="#1d1d1f" fill-opacity=".45"/>
-  <rect x="34" y="40" width="25" height="19" rx="7" fill="#1d1d1f"/>
-  <path d="M12 5h11v25l-5.5-4-5.5 4z" fill="url(#ribbon)"/>
+  <rect x="4" y="17" width="38" height="28" rx="6" transform="rotate(-8 23 31)" fill="#0b6b64" mask="url(#fan-back)"/>
+  <rect x="12" y="11" width="38" height="28" rx="6" transform="rotate(-2 31 25)" fill="#161918" fill-opacity=".22" mask="url(#fan-mid)"/>
+  <g transform="rotate(4.8 40 38)" fill="#161918"><path d="M27 24H53A6 6 0 0 1 59 30V31H21V30A6 6 0 0 1 27 24Z"/><path d="M21 33.5H59V46A6 6 0 0 1 53 52H27A6 6 0 0 1 21 46Z"/></g>
 </svg>
