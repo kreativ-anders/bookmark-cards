@@ -51,18 +51,20 @@
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 
-  --bg: #f5f5f7;
+  --bg: #f4f5f4;
   --surface: #ffffff;
   --glass: rgba(255, 255, 255, .72);
   --glass-border: rgba(255, 255, 255, .85);
-  --fg: #1d1d1f;
-  --muted: #6e6e73;
-  --line: rgba(29, 29, 31, .1);
-  --field-border: #8e8e93;
-  --accent: #ff9500;
-  --accent-hover: #ffa424;
-  --accent-ink: #a14a00;
-  --on-accent: #1d1d1f;
+  --fg: #161918;
+  --muted: #5b605e;
+  --line: rgba(22, 25, 24, .1);
+  --field-border: #858b89;
+  --accent: #161918;
+  --accent-hover: #2f3433;
+  --accent-ink: #0b6b64;
+  --on-accent: #ffffff;
+  /* petrol signal: links, focus, active tags, tints (Graphit + Petrol palette, 2026-12) */
+  --signal: #0b6b64;
   --danger: #c4001a;
   --success-bg: #e3f6e8;
   --success-fg: #12501f;
@@ -70,17 +72,17 @@
   --error-fg: #8a0f1d;
   --warn-bg: #fff1d6;
   --warn-fg: #7a3d00;
-  --glow-a: rgba(255, 149, 0, .1);
-  --glow-b: rgba(90, 200, 250, .08);
+  --glow-a: rgba(14, 118, 110, .07);
+  --glow-b: rgba(22, 25, 24, 0);
   --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 6px 18px -8px rgba(0, 0, 0, .14);
   --shadow-hover: 0 1px 2px rgba(0, 0, 0, .06), 0 14px 30px -12px rgba(0, 0, 0, .28);
 
   /* bookmark cards: --brand (rgb triple from main.js) is mixed into the card surface */
   --card-rgb: 255 255 255;
   --card-tint: 20%;
-  --card-fg: #1d1d1f;
-  --card-muted: #3d3d41;
-  --card-accent: #763600;
+  --card-fg: #161918;
+  --card-muted: #3b403e;
+  --card-accent: #0a554f;
   --card-danger: #c4001a;
   --card-header: rgba(255, 255, 255, .55);
   --card-divider: rgba(0, 0, 0, .06);
@@ -90,6 +92,7 @@
   --radius-s: 8px;
   --radius: 12px;
   --radius-l: 16px;
+  --radius-pill: 999px; /* buttons, like the cards' soft corners in the logo */
   --space: 1rem;
   --header-height: 4rem;
   --blur: blur(16px) saturate(160%);
@@ -99,17 +102,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #101012;
-    --surface: #1c1c1e;
-    --glass: rgba(36, 36, 40, .7);
+    --bg: #0d0f0f;
+    --surface: #191c1c;
+    --glass: rgba(30, 34, 34, .7);
     --glass-border: rgba(255, 255, 255, .1);
-    --fg: #f5f5f7;
-    --muted: #a1a1a6;
+    --fg: #f1f3f2;
+    --muted: #9fa6a4;
     --line: rgba(255, 255, 255, .11);
-    --field-border: #6e6e73;
-    --accent: #ff9f0a;
-    --accent-hover: #ffb340;
-    --accent-ink: #ffb340;
+    --field-border: #6b7270;
+    --accent: #f1f3f2;
+    --accent-hover: #d5dbd8;
+    --accent-ink: #4fcbbc;
+    --on-accent: #161918;
+    --signal: #4fcbbc;
     --danger: #ff6961;
     --success-bg: #12341c;
     --success-fg: #a6f0b9;
@@ -117,16 +122,16 @@
     --error-fg: #ffb4ba;
     --warn-bg: #3a2a0c;
     --warn-fg: #ffcf80;
-    --glow-a: rgba(255, 159, 10, .08);
-    --glow-b: rgba(64, 156, 255, .07);
+    --glow-a: rgba(79, 203, 188, .06);
+    --glow-b: rgba(0, 0, 0, 0);
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -10px rgba(0, 0, 0, .7);
     --shadow-hover: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 34px -12px rgba(0, 0, 0, .85);
     /* dark cards show the logo variants from dark-logos.mjs (--logo-dark) */
-    --card-rgb: 36 36 40;
+    --card-rgb: 30 34 34;
     --card-tint: 20%;
-    --card-fg: #f5f5f7;
-    --card-muted: #c7c7cc;
-    --card-accent: #ffbd5c;
+    --card-fg: #f1f3f2;
+    --card-muted: #c7ccca;
+    --card-accent: #7ddccf;
     --card-danger: #ffaba5;
     --card-header: rgba(255, 255, 255, .04);
     --card-divider: rgba(255, 255, 255, .08);
@@ -138,17 +143,19 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #101012;
-  --surface: #1c1c1e;
-  --glass: rgba(36, 36, 40, .7);
+  --bg: #0d0f0f;
+  --surface: #191c1c;
+  --glass: rgba(30, 34, 34, .7);
   --glass-border: rgba(255, 255, 255, .1);
-  --fg: #f5f5f7;
-  --muted: #a1a1a6;
+  --fg: #f1f3f2;
+  --muted: #9fa6a4;
   --line: rgba(255, 255, 255, .11);
-  --field-border: #6e6e73;
-  --accent: #ff9f0a;
-  --accent-hover: #ffb340;
-  --accent-ink: #ffb340;
+  --field-border: #6b7270;
+  --accent: #f1f3f2;
+  --accent-hover: #d5dbd8;
+  --accent-ink: #4fcbbc;
+  --on-accent: #161918;
+  --signal: #4fcbbc;
   --danger: #ff6961;
   --success-bg: #12341c;
   --success-fg: #a6f0b9;
@@ -156,16 +163,16 @@
   --error-fg: #ffb4ba;
   --warn-bg: #3a2a0c;
   --warn-fg: #ffcf80;
-  --glow-a: rgba(255, 159, 10, .08);
-  --glow-b: rgba(64, 156, 255, .07);
+  --glow-a: rgba(79, 203, 188, .06);
+  --glow-b: rgba(0, 0, 0, 0);
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -10px rgba(0, 0, 0, .7);
   --shadow-hover: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 34px -12px rgba(0, 0, 0, .85);
   /* dark cards show the logo variants from dark-logos.mjs (--logo-dark) */
-  --card-rgb: 36 36 40;
+  --card-rgb: 30 34 34;
   --card-tint: 20%;
-  --card-fg: #f5f5f7;
-  --card-muted: #c7c7cc;
-  --card-accent: #ffbd5c;
+  --card-fg: #f1f3f2;
+  --card-muted: #c7ccca;
+  --card-accent: #7ddccf;
   --card-danger: #ffaba5;
   --card-header: rgba(255, 255, 255, .04);
   --card-divider: rgba(255, 255, 255, .08);
@@ -181,6 +188,11 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 html {
@@ -255,7 +267,7 @@ small {
 
 mark {
   white-space: nowrap;
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  background: color-mix(in srgb, var(--signal) 14%, transparent);
   color: inherit;
   padding: .05em .35em;
   border-radius: 6px;
@@ -280,7 +292,7 @@ code {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--signal) 35%, transparent);
 }
 
 /* Italic serif accent, e.g. ".cards" in the wordmark */
@@ -411,8 +423,8 @@ body > header nav li p {
 }
 
 .brand .logo {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2rem;
+  height: 2rem;
   flex: none;
   color: var(--fg);
 }
@@ -543,7 +555,7 @@ input[type="reset"] {
   min-height: 2.5rem;
   padding: .5rem 1rem;
   border: 1px solid var(--accent);
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
@@ -629,12 +641,12 @@ a#logout:hover {
 
 #premium-checkout-button {
   background: transparent;
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   color: var(--accent-ink);
 }
 
 #premium-checkout-button:hover {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  background: color-mix(in srgb, var(--signal) 14%, transparent);
 }
 
 /* Forms ------------------------------------------------------------------- */
@@ -673,7 +685,7 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--accent-ink);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 35%, transparent);
 }
 
 input[type="checkbox"],
@@ -973,8 +985,8 @@ input[type="submit"].link-button:focus-visible {
   box-shadow: var(--shadow);
 }
 
-.error-cards span:nth-child(1) { transform: translateX(-2.6rem) rotate(-10deg); }
-.error-cards span:nth-child(2) { transform: translateX(2.6rem) rotate(9deg); }
+.error-cards span:nth-child(1) { transform: translateX(-2.6rem) rotate(-8deg); }
+.error-cards span:nth-child(2) { transform: translateX(2.6rem) rotate(4.8deg); }
 
 .error-cards span:nth-child(3) {
   display: grid;
@@ -1377,6 +1389,14 @@ span.tag:focus-visible {
   outline-offset: 1px;
 }
 
+/* footer link row: spacing instead of middle dots */
+footer p.legal:has(> a) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem 1rem;
+}
+
 /* Premium banner ---------------------------------------------------------- */
 
 #premium-banner {
@@ -1387,7 +1407,7 @@ span.tag:focus-visible {
   background: var(--glass);
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--signal) 45%, transparent);
   box-shadow: var(--shadow);
   text-align: center;
 }
@@ -1418,10 +1438,8 @@ span.tag:focus-visible {
 .eyebrow {
   max-width: 34rem;
   margin-bottom: .75rem;
-  font-size: .8rem;
+  font-size: .9rem;
   font-weight: 560;
-  letter-spacing: .06em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -1449,6 +1467,11 @@ span.tag:focus-visible {
   margin-top: 1.5rem;
 }
 
+.hero-trust {
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+
 .hero-fan {
   position: relative;
   height: 15rem;
@@ -1472,9 +1495,9 @@ span.tag:focus-visible {
   border-bottom: 1px solid var(--card-divider);
 }
 
-.hero-fan .bookmark:nth-child(1) { left: 0; top: 2rem; transform: rotate(-7deg); }
-.hero-fan .bookmark:nth-child(2) { left: 19%; top: .5rem; transform: rotate(-1deg); z-index: 1; }
-.hero-fan .bookmark:nth-child(3) { left: 38%; top: 2.5rem; transform: rotate(6deg); z-index: 2; }
+.hero-fan .bookmark:nth-child(1) { left: 0; top: 2rem; transform: rotate(-8deg); }
+.hero-fan .bookmark:nth-child(2) { left: 19%; top: .5rem; transform: rotate(-2deg); z-index: 1; }
+.hero-fan .bookmark:nth-child(3) { left: 38%; top: 2.5rem; transform: rotate(4.8deg); z-index: 2; }
 
 /* Landing: features ------------------------------------------------------- */
 
@@ -1503,10 +1526,8 @@ span.tag:focus-visible {
   width: fit-content;
   margin-bottom: .6rem;
   padding: .15rem .55rem;
-  font-size: .75rem;
+  font-size: .8rem;
   font-weight: 600;
-  letter-spacing: .05em;
-  text-transform: uppercase;
   color: var(--accent-ink);
 }
 
@@ -1649,7 +1670,16 @@ span.tag:focus-visible {
 }
 
 #pricing article:last-child {
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  border-color: color-mix(in srgb, var(--signal) 55%, transparent);
+}
+
+/* both plan buttons sit on the card's bottom line */
+#pricing article > [role="button"] {
+  margin-top: auto;
+}
+
+#faq p:has(> #faq-register) {
+  margin-top: 1.75rem;
 }
 
 #pricing > p em {
