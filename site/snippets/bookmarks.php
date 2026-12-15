@@ -17,12 +17,15 @@ $user      = $kirby->user();
       $hash  = Bookmarks::fingerprint($bookmark);
       $logo  = $site->brandLogo($title, $link);
       $dark  = $site->brandLogoDark($title, $link);
+      // visitors get no ColorThief (cdnjs loads only for logged-in users): the showcase sets its tint in content/home
+      $tint  = !$user && preg_match('/^\d{1,3} \d{1,3} \d{1,3}$/', (string)($bookmark['tint'] ?? '')) ? $bookmark['tint'] : null;
+      $style = ($logo ? "--logo: url('" . esc($logo) . "');" : '') . ($logo && $dark ? " --logo-dark: url('" . esc($dark) . "');" : '') . ($tint ? " --brand: {$tint}; --glow: {$tint};" : '');
     ?>
     <article
       class="bookmark card-background"
       data-search="<?= esc($title . ';' . $link . ';' . $tags) ?>"
       data-tags="<?= esc($tags) ?>"
-      <?php if ($logo): ?>style="--logo: url('<?= esc($logo) ?>');<?php if ($dark): ?> --logo-dark: url('<?= esc($dark) ?>');<?php endif ?>"<?php endif ?>>
+      <?php if ($style !== ''): ?>style="<?= trim($style) ?>"<?php endif ?>>
 
       <header>
         <a class="card-title" rel="noopener noreferrer" target="_self" href="<?= esc($href) ?>"><?= esc($title) ?></a>

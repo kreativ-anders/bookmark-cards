@@ -273,7 +273,7 @@ function generateBackgroundColors() {
  */
 (function () {
   const KEY = 'bookmark.cards.theme';
-  const COLORS = { light: '#f5f5f7', dark: '#101012' };
+  const COLORS = { light: '#f4f5f4', dark: '#0d0f0f' };
   const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
   function system() {

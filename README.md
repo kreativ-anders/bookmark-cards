@@ -1,6 +1,6 @@
-# Bookmarks.cards
+# Bookmark.cards
 
-Bookmark.cards is a bookmark collection tool in its simplest form.
+Bookmark.cards is a free, privacy-friendly bookmark manager. Each link is saved as a card, and if the title names a known brand, the card shows its logo on a soft brand color. Tags, instant search, JSON and CSV export, offline use, light and dark mode, and no tracking cookies.
 
 Built with [Kirby CMS](https://getkirby.com) 6, a small custom stylesheet (no CSS framework) and Stripe (via the local `memberkit` plugin).
 
@@ -89,6 +89,15 @@ CYPRESS_BASE_URL=http://bookmark-cards.localhost:8000 npm run cy:test
 CI (`.github/workflows/ci.yml`) runs on every pull request, including Dependabot: Pest on PHP 8.4 and 8.5, a check that the committed `*.min.*` files match `npm run build`, and the Cypress suite against PHP's built-in server with [stripe-mock](https://github.com/stripe/stripe-mock) instead of Stripe (option `kreativ-anders.memberkit.apiBase`), so no secrets are needed.
 
 In VS Code's integrated terminal run `env -u ELECTRON_RUN_AS_NODE npm run cy:test` (VS Code sets `ELECTRON_RUN_AS_NODE=1`, which prevents Cypress from starting). Kirby blocks an IP after 10 failed logins per hour — when running the suite often, raise `'auth' => ['trials' => 100]` in your local config.
+
+## License
+
+Bookmark.cards is source available under the [Functional Source License, Version 1.1, MIT Future License](LICENSE.md) (FSL-1.1-MIT). You may read, self-host for your own use, change and contribute to the code. Offering it as a competing commercial service is not permitted. Each version becomes MIT licensed two years after it is released.
+
+Not covered by this license:
+
+- Kirby CMS has its own license, see [getkirby.com/license](https://getkirby.com/license).
+- The brand logos in `assets/brand-names` are trademarks of their respective owners and are shown for illustration only.
 
 ## Support
 

@@ -4,7 +4,7 @@ Title: Imprint
 
 Text:
 
-## Who is behind Bookmark.cards
+# Who is behind Bookmark.cards
 
 Bookmark.cards is made by Manuel Steinberg of kreativ-anders in Rednitzhembach, Germany.
 
@@ -24,7 +24,7 @@ Phone +49 15678 753654
 
 ### VAT
 
-Small business under § 19 UStG — no VAT is charged.
+Small business under § 19 UStG. No VAT is charged.
 
 ### Responsible for content
 

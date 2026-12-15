@@ -1,11 +1,11 @@
 <section class="container feature">
-  <h2><mark>Feature #5</mark> Offline, dark mode and a focused interface</h2>
+  <h2><mark>Feature #5</mark> Offline, light or dark</h2>
   <dl>
-    <dt>Offline access</dt>
-    <dd>Install Bookmark.cards as an app and open your bookmarks even without a connection.</dd>
+    <dt>Works offline</dt>
+    <dd>Install it as an app and open your bookmarks without a connection.</dd>
     <dt>Light and dark mode</dt>
-    <dd>Follows your system setting, or pick light or dark yourself.</dd>
-    <dt>Accessible and minimal</dt>
-    <dd>Clear contrast, keyboard friendly and free of distractions, built only for managing your links.</dd>
+    <dd>Follows your system, or pick one yourself.</dd>
+    <dt>Accessible and quiet</dt>
+    <dd>Clear contrast, keyboard friendly, and nothing on screen but your links.</dd>
   </dl>
 </section>

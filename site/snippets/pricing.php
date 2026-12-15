@@ -15,8 +15,8 @@ $monthly ??= null;
         <h3>Free</h3>
       </header>
       <p class="price">0€ <small>/ month</small></p>
-      <p>Try Bookmark.cards for free — store up to <?= option('noPremiumLimit'); ?> bookmarks and use all core features.</p>
-      <a id="pricing-register" href="<?= url('register') ?>" role="button" class="primary" data-pirsch-event="Open Register Modal" data-pirsch-meta-source="Pricing">Get started (Free)</a>
+      <p>Up to <?= option('noPremiumLimit'); ?> bookmarks with every core feature.</p>
+      <a id="pricing-register" href="<?= url('register') ?>" role="button" class="primary" data-pirsch-event="Open Register Modal" data-pirsch-meta-source="Pricing">Start free</a>
     </article>
     <article>
       <header>
@@ -26,7 +26,8 @@ $monthly ??= null;
       <?php if ($price !== null): ?>
       <p><small>or <?= esc((string)$price) ?>€ / year</small></p>
       <?php endif ?>
-      <p>Unlimited bookmarks and no banners. Pay monthly or yearly, cancel anytime in your settings.</p>
+      <p>Unlimited bookmarks and no banners, and you keep a one-person studio running. Cancel anytime in your settings.</p>
+      <a id="pricing-premium" href="<?= url('register') ?>" role="button" class="secondary outline" data-pirsch-event="Open Register Modal" data-pirsch-meta-source="Pricing Premium">Start free, upgrade later</a>
     </article>
   </div>
 </section>
