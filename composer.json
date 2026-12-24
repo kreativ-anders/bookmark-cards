@@ -6,7 +6,7 @@
   "require": {
     "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
     "getkirby/cms": "^6.0",
-    "stripe/stripe-php": "^23.1"
+    "stripe/stripe-php": "^24.0"
   },
   "config": {
     "allow-plugins": {
