@@ -20,14 +20,14 @@
   </p>
   <a href="https://kreativ-anders.de/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
     <figure>
-      <img src="/assets/images/kreativ-anders.svg" width="225" height="178" alt="kreativ-anders logo">
+      <img src="/assets/images/kreativ-anders.svg" width="225" height="178" loading="lazy" alt="kreativ-anders logo">
     </figure>
   </a>
 
   <p class="legal">
     <a href="<?= url('imprint') ?>">Imprint</a>
     <a href="<?= url('privacy') ?>">Privacy</a>
-    <a href="<?= url('terms') ?>">Terms</a>
+    <a href="<?= url('terms') ?>">Terms and conditions</a>
     <a href="<?= url('cancel') ?>">Cancel contracts here</a>
     <a href="<?= url('cancel') ?>#withdraw">Withdraw from contract</a>
     <a href="https://github.com/kreativ-anders/bookmark-cards" target="_blank" rel="noopener">GitHub</a>
