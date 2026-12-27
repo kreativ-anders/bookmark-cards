@@ -32,7 +32,7 @@ Free accounts may be deleted, including all bookmarks, after 12 months or more o
 
 ### Changed your mind?
 
-You can withdraw within 14 days of buying Premium without giving a reason and get your money back: (link: cancel#withdraw text: Withdraw from contract).
+You can withdraw within 14 days of buying Premium without giving a reason and get your money back: (link: cancel#withdraw text: Withdraw from contract). The details are in the (link: #withdrawal text: withdrawal instructions) below.
 
 ### No guarantee
 
@@ -45,3 +45,35 @@ We are fully liable for intent and gross negligence. Otherwise only for breachin
 ### Law
 
 German law applies. Provider: see (link: imprint text: imprint).
+
+<h3 id="withdrawal">Withdrawal instructions</h3>
+
+If you are a consumer and buy Premium, the following applies.
+
+**Right of withdrawal**
+
+You have the right to withdraw from this contract within fourteen days without giving any reason. The withdrawal period is fourteen days from the day the contract is concluded.
+
+To exercise your right of withdrawal, you must inform us (kreativ-anders | Manuel Steinberg, Am Tennisplatz 2, 91126 Rednitzhembach, Germany, email: (email: bookmark.cards.cancel@kreativ-anders.de)) of your decision to withdraw from this contract by an unequivocal statement (e.g. an email or a letter sent by post). You can use the button "(link: cancel#withdraw text: Withdraw from contract)" or the model withdrawal form below, but this is not obligatory.
+
+To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.
+
+**Effects of withdrawal**
+
+If you withdraw from this contract, we shall reimburse to you all payments received from you without undue delay and in any event not later than fourteen days from the day on which we are informed about your decision to withdraw from this contract. We will carry out such reimbursement using the same means of payment as you used for the initial transaction, unless you have expressly agreed otherwise; in any event, you will not incur any fees as a result of such reimbursement.
+
+### Model withdrawal form
+
+(Complete and return this form only if you wish to withdraw from the contract.)
+
+To kreativ-anders | Manuel Steinberg, Am Tennisplatz 2, 91126 Rednitzhembach, Germany, email: (email: bookmark.cards.cancel@kreativ-anders.de):
+
+I/We (\*) hereby give notice that I/We (\*) withdraw from my/our (\*) contract for the provision of the following service (\*): Bookmark.cards Premium
+
+Ordered on (\*):
+Name of consumer(s):
+Address of consumer(s):
+Signature of consumer(s) (only if this form is notified on paper):
+Date:
+
+(\*) Delete as appropriate.

@@ -62,3 +62,8 @@ assets/css/prepros.config
 
 # Playwright MCP screenshots and logs
 /.playwright-mcp
+
+# Local secrets
+.env
+.env.*
+!.env.example

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://rechtzeitig.dev/rechtzeitig.schema.json
+# Rules the scan (.github/workflows/rechtzeitig.yml) turns off. They still run and stay in the report as suppressed.
+# A rule is off as a whole: check new third parties, external scripts and proprietary packages by hand when adding one.
+suppress:
+  - rule: LEG-EU-CNS-001
+    category: accepted-risk
+    reason: "Pirsch counts visits without cookies and is named in the privacy policy"
+    expires: 2027-12-26
+  - rule: SEC-HDR-003
+    category: accepted-risk
+    reason: "Pirsch changes pa.js under the same URL, so a fixed integrity hash would break it"
+    expires: 2027-12-26
+  - rule: LEG-DE-LIC-005
+    category: accepted-risk
+    reason: "getkirby/cms is proprietary, a Kirby license for bookmark.cards has been bought"
+    expires: 2027-12-26
+  - rule: LEG-DE-BFSG-001
+    category: not-applicable
+    reason: "Microenterprise providing services, the BFSG does not apply (§ 3 Abs. 3 BFSG)"
