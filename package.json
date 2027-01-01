@@ -4,7 +4,7 @@
     "description": "Bookmark.cards is a bookmark collection tool in its simplest form.",
     "author": "kreativ-anders | Manuel Steinberg",
     "devDependencies": {
-        "@fontsource-variable/geist": "^5.3.1",
+        "@fontsource-variable/geist": "^6.0.1",
         "@fontsource/instrument-serif": "^5.3.1",
         "cypress": "^16.7.0",
         "esbuild": "^0.28.2",
